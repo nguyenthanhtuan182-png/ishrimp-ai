@@ -360,6 +360,85 @@
         </div>
     </div>
 
+
+    <!-- ===================================== -->
+    <!-- ĐIỀU KHIỂN THIẾT BỊ -->
+    <!-- ===================================== -->
+    <div class="card device-control-card">
+        <h3>Điều khiển thiết bị</h3>
+        <div class="control-mode-row">
+            <span><strong>Chế độ hoạt động:</strong> <span id="controlModeLabel">TỰ ĐỘNG</span></span>
+            <div class="control-mode-buttons">
+                <button type="button" id="autoModeBtn" class="control-btn mode-btn active"
+                        onclick="setDeviceMode('auto')">AUTO</button>
+                <button type="button" id="manualModeBtn" class="control-btn mode-btn"
+                        onclick="setDeviceMode('manual')">MANUAL</button>
+            </div>
+        </div>
+        <p id="controlModeHelp" class="control-help">
+            Chế độ AUTO: ESP32 tự điều khiển bơm và động cơ sục khí theo cảm biến.
+        </p>
+
+        <div class="device-control-grid">
+            <div class="device-control-item">
+                <div>
+                    <strong>Bơm nước</strong>
+                    <small id="pumpStatus">Theo chế độ tự động</small>
+                </div>
+                <button type="button" id="pumpToggleBtn" class="control-btn"
+                        onclick="toggleDevice('pump')">BẬT / TẮT</button>
+            </div>
+            <div class="device-control-item">
+                <div>
+                    <strong>Động cơ sục khí</strong>
+                    <small id="aeratorStatus">Theo chế độ tự động</small>
+                </div>
+                <button type="button" id="aeratorToggleBtn" class="control-btn"
+                        onclick="toggleDevice('aerator')">BẬT / TẮT</button>
+            </div>
+            <div class="device-control-item">
+                <div>
+                    <strong>Tốc độ động cơ</strong>
+                    <small id="speedStatus">Theo DO trong chế độ AUTO</small>
+                </div>
+                <div class="inline-control-buttons">
+                    <button type="button" id="slowSpeedBtn" class="control-btn"
+                            onclick="setDeviceSpeed('slow')">CHẬM</button>
+                    <button type="button" id="fastSpeedBtn" class="control-btn"
+                            onclick="setDeviceSpeed('fast')">NHANH</button>
+                </div>
+            </div>
+            <div class="device-control-item">
+                <div>
+                    <strong>Relay dự phòng</strong>
+                    <small id="spareRelayStatus">ĐANG TẮT</small>
+                </div>
+                <button type="button" id="spareRelayBtn" class="control-btn" onclick="toggleDevice('spareRelay')">BẬT RELAY</button>
+            </div>
+            <div class="device-control-item">
+                <div>
+                    <strong>Servo dự phòng</strong>
+                    <small id="spareServoStatus">Góc hiện tại: 0°</small>
+                </div>
+                <div class="inline-control-buttons">
+                    <button type="button" class="control-btn" onclick="stepSpareServo(-5)">−5°</button>
+                    <button type="button" class="control-btn" onclick="stepSpareServo(5)">+5°</button>
+                </div>
+            </div>
+            <div class="device-control-item">
+                <div>
+                    <strong>Đèn chiếu sáng</strong>
+                    <small id="lightingStatus">TẮT</small>
+                </div>
+                <button type="button" id="lightingToggleBtn" class="control-btn"
+                        onclick="toggleDevice('lighting')">BẬT / TẮT</button>
+            </div>
+        </div>
+        <div id="deviceCommandMessage" class="control-message" aria-live="polite">
+            Đang chờ trạng thái thiết bị từ Firebase...
+        </div>
+    </div>
+
     <!-- ========================= -->
     <!-- NÚT PHÂN TÍCH -->
     <!-- ========================= -->

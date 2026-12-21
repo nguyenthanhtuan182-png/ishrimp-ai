@@ -528,3 +528,131 @@ function capNhatBang() {
     });
 
 }
+
+
+// =====================================================
+// ĐIỀU KHIỂN THIẾT BỊ QUA FIREBASE
+// Nhánh lệnh: TomHumAI/control
+// =====================================================
+const deviceControlState = {
+    mode: "auto",
+    pump: false,
+    aerator: false,
+    speed: "slow",
+    lighting: false,
+    spareRelay: false,
+    spareServoAngle: 0
+};
+
+let deviceControlListenerReady = false;
+
+function renderDeviceControls() {
+    const manual = deviceControlState.mode === "manual";
+    const modeLabel = document.getElementById("controlModeLabel");
+    if (!modeLabel) return;
+
+    modeLabel.textContent = manual ? "ĐIỀU KHIỂN THỦ CÔNG" : "TỰ ĐỘNG";
+    document.getElementById("autoModeBtn").classList.toggle("active", !manual);
+    document.getElementById("manualModeBtn").classList.toggle("active", manual);
+    document.getElementById("controlModeHelp").textContent = manual
+        ? "Chế độ MANUAL: lệnh trên website ưu tiên điều khiển bơm, động cơ và tốc độ."
+        : "Chế độ AUTO: ESP32 tự điều khiển bơm và động cơ sục khí theo cảm biến.";
+
+    const pumpBtn = document.getElementById("pumpToggleBtn");
+    const aeratorBtn = document.getElementById("aeratorToggleBtn");
+    const slowBtn = document.getElementById("slowSpeedBtn");
+    const fastBtn = document.getElementById("fastSpeedBtn");
+    [pumpBtn, aeratorBtn, slowBtn, fastBtn].forEach(btn => btn.disabled = !manual);
+
+    document.getElementById("pumpStatus").textContent = manual
+        ? (deviceControlState.pump ? "ĐANG BẬT (lệnh MANUAL)" : "ĐANG TẮT (lệnh MANUAL)")
+        : "ESP32 tự điều khiển theo nhiệt độ / TDS";
+    document.getElementById("aeratorStatus").textContent = manual
+        ? (deviceControlState.aerator ? "ĐANG BẬT (lệnh MANUAL)" : "ĐANG TẮT (lệnh MANUAL)")
+        : "ESP32 tự điều khiển theo DO";
+    document.getElementById("speedStatus").textContent = manual
+        ? "Chọn một trong hai mức NHANH hoặc CHẬM."
+        : "ESP32 tự chọn NHANH/CHẬM theo DO.";
+    document.getElementById("lightingStatus").textContent =
+        deviceControlState.lighting ? "ĐANG BẬT" : "ĐANG TẮT";
+    document.getElementById("spareRelayStatus").textContent = deviceControlState.spareRelay ? "ĐANG BẬT" : "ĐANG TẮT";
+    document.getElementById("spareRelayBtn").textContent = deviceControlState.spareRelay ? "TẮT RELAY" : "BẬT RELAY";
+    document.getElementById("spareServoStatus").textContent = `Góc hiện tại: ${deviceControlState.spareServoAngle}°`;
+
+    document.getElementById("lightingToggleBtn").textContent =
+        deviceControlState.lighting ? "TẮT ĐÈN" : "BẬT ĐÈN";
+    pumpBtn.textContent = deviceControlState.pump ? "TẮT BƠM" : "BẬT BƠM";
+    aeratorBtn.textContent = deviceControlState.aerator ? "TẮT ĐỘNG CƠ" : "BẬT ĐỘNG CƠ";
+    document.getElementById("deviceCommandMessage").textContent =
+        manual ? "Đang ở chế độ MANUAL. Các lệnh điều khiển được gửi đến ESP32."
+               : "Đang ở chế độ AUTO. ESP32 điều khiển theo cảm biến.";
+}
+
+async function sendDeviceControl(patch) {
+    if (typeof window.guiLenhThietBi !== "function") {
+        alert("Chức năng gửi lệnh Firebase chưa sẵn sàng.");
+        return;
+    }
+    const ok = await window.guiLenhThietBi(patch);
+    if (ok) {
+        Object.assign(deviceControlState, patch);
+        renderDeviceControls();
+    }
+}
+
+function setDeviceMode(mode) {
+    if (mode !== "auto" && mode !== "manual") return;
+    sendDeviceControl({ mode });
+}
+
+function toggleDevice(device) {
+    if (device === "lighting") {
+        sendDeviceControl({ lighting: !deviceControlState.lighting });
+        return;
+    }
+    if (device === "spareRelay") {
+        sendDeviceControl({ spareRelay: !deviceControlState.spareRelay });
+        return;
+    }
+    if (deviceControlState.mode !== "manual") return;
+    if (device === "pump") sendDeviceControl({ pump: !deviceControlState.pump });
+    if (device === "aerator") sendDeviceControl({ aerator: !deviceControlState.aerator });
+}
+
+function setDeviceSpeed(speed) {
+    if (deviceControlState.mode !== "manual") return;
+    if (speed !== "fast" && speed !== "slow") return;
+    deviceControlState.speed = speed;
+    renderDeviceControls();
+    sendDeviceControl({ speed });
+}
+
+// Servo dự phòng: mỗi lần nhấn thay đổi góc 5 độ, giới hạn 0–180 độ.
+function stepSpareServo(delta) {
+    const nextAngle = Math.max(0, Math.min(180, deviceControlState.spareServoAngle + delta));
+    if (nextAngle === deviceControlState.spareServoAngle) return;
+    deviceControlState.spareServoAngle = nextAngle;
+    renderDeviceControls();
+    sendDeviceControl({ spareServoAngle: nextAngle });
+}
+
+window.addEventListener("load", () => {
+    renderDeviceControls();
+    // Lắng nghe trạng thái/lệnh trên Firebase mà không ảnh hưởng listener cảm biến.
+    const waitForFirebase = setInterval(() => {
+        if (deviceControlListenerReady || typeof window.langNgheLenhThietBi !== "function") return;
+        deviceControlListenerReady = true;
+        clearInterval(waitForFirebase);
+        window.langNgheLenhThietBi((commands) => {
+            if (!commands) return;
+            if (commands.mode === "auto" || commands.mode === "manual") deviceControlState.mode = commands.mode;
+            if (typeof commands.pump === "boolean") deviceControlState.pump = commands.pump;
+            if (typeof commands.aerator === "boolean") deviceControlState.aerator = commands.aerator;
+            if (commands.speed === "fast" || commands.speed === "slow") deviceControlState.speed = commands.speed;
+            if (typeof commands.lighting === "boolean") deviceControlState.lighting = commands.lighting;
+            if (typeof commands.spareRelay === "boolean") deviceControlState.spareRelay = commands.spareRelay;
+            if (Number.isFinite(Number(commands.spareServoAngle))) deviceControlState.spareServoAngle = Math.max(0, Math.min(180, Number(commands.spareServoAngle)));
+            renderDeviceControls();
+        });
+    }, 250);
+});

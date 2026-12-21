@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBEFRWCo3dPa9ZDEFJJpGpvVACLod45TDE",
@@ -13,6 +14,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
+// Website đăng nhập ẩn danh để có thể áp dụng Firebase Rules yêu cầu xác thực.
+const webAuthReady = signInAnonymously(auth).catch((error) => {
+    console.error("Firebase anonymous authentication failed:", error);
+    throw error;
+});
 
 const sensorRef = ref(db, "TomHumAI");
 
@@ -56,3 +63,26 @@ onValue(sensorRef, (snapshot) => {
     // Cập nhật đồng bộ giá trị, đơn vị và vị trí các vạch chỉ báo.
     capNhatDuLieu();
 });
+
+
+// GỬI LỆNH ĐIỀU KHIỂN THIẾT BỊ - chỉ cập nhật nhánh control,
+// không ghi đè dữ liệu cảm biến hiện có.
+window.guiLenhThietBi = async function (commands) {
+    try {
+        await webAuthReady;
+        await update(ref(db, "TomHumAI/control"), commands);
+        return true;
+    } catch (error) {
+        console.error("Không gửi được lệnh điều khiển Firebase:", error);
+        alert("Không gửi được lệnh điều khiển. Vui lòng kiểm tra kết nối Firebase.");
+        return false;
+    }
+};
+
+window.langNgheLenhThietBi = function (callback) {
+    onValue(ref(db, "TomHumAI/control"), (snapshot) => {
+        callback(snapshot.val() || null);
+    }, (error) => {
+        console.error("Không đọc được trạng thái điều khiển:", error);
+    });
+};
