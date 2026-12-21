@@ -551,7 +551,7 @@ function renderDeviceControls() {
     const modeLabel = document.getElementById("controlModeLabel");
     if (!modeLabel) return;
 
-    modeLabel.textContent = manual ? "ĐIỀU KHIỂN THỦ CÔNG" : "TỰ ĐỘNG";
+    modeLabel.textContent = manual ? "ĐIỀU KHIỂN QUA PHẦN MỀM" : "TỰ ĐỘNG";
     document.getElementById("autoModeBtn").classList.toggle("active", !manual);
     document.getElementById("manualModeBtn").classList.toggle("active", manual);
     document.getElementById("controlModeHelp").textContent = manual
