@@ -1,5 +1,5 @@
 // ===============================
-// TÔM HÙM XANH AI
+// iSHRIMP AI
 // script.js
 // ===============================
 
@@ -178,292 +178,173 @@ risk = Number.isFinite(Number(window.risk)) ? Number(window.risk) : 0;
 
 function phanTich() {
 
-    // Luôn lấy dữ liệu mới nhất
-
+    // Luôn lấy dữ liệu cảm biến và AI Risk mới nhất từ ESP32/Firebase.
     capNhatDuLieu();
 
-    let nguyenNhan = [];
+    const nguyenNhan = [];
+    const khuyenNghi = [];
+    const coDuLieuCamBien = nhietDo > 0 || doDuc > 0 || doMan > 0 || doOxy > 0;
 
-    let khuyenNghi = [];
+    // =====================================================
+    // 1. PHÂN TÍCH NGUYÊN NHÂN - CHỈ DỰA TRÊN CẢM BIẾN
+    // Không tự thêm nguyên nhân ngẫu nhiên hoặc suy đoán thời tiết.
+    // =====================================================
 
-    // =========================
-// NHIỆT ĐỘ
-// =========================
-
-if (nhietDo < 26) {
-
-    nguyenNhan.push(
-        "Nhiệt độ nước thấp hơn ngưỡng tối ưu."
-    );
-
-}
-else if (nhietDo > 34) {
-
-    nguyenNhan.push(
-        "Nhiệt độ nước ở mức rất cao."
-    );
-
-}
-else if (nhietDo > 32) {
-
-    nguyenNhan.push(
-        "Nhiệt độ nước đang cao hơn mức tối ưu."
-    );
-
-}
-else if (nhietDo > 30) {
-
-    nguyenNhan.push(
-        "Nhiệt độ nước có xu hướng tăng."
-    );
-
-}
-  // =========================
-// ĐỘ ĐỤC
-// =========================
-
-if (doDuc > 750) {
-
-    nguyenNhan.push(
-        "Độ đục ở mức rất cao."
-    );
-
-}
-else if (doDuc > 500) {
-
-    nguyenNhan.push(
-        "Độ đục cao, môi trường nước đang suy giảm."
-    );
-
-}
-else if (doDuc > 250) {
-
-    nguyenNhan.push(
-        "Độ đục tăng, cần theo dõi."
-    );
-
-}
-   // =========================
-// ĐỘ MẶN
-// =========================
-
-if (doMan < 200) {
-
-    nguyenNhan.push(
-        "Độ mặn ước lượng rất thấp."
-    );
-
-}
-else if (doMan < 600) {
-
-    nguyenNhan.push(
-        "Độ mặn ước lượng thấp."
-    );
-
-}
-else if (doMan < 1100) {
-
-    nguyenNhan.push(
-        "Độ mặn ước lượng đang giảm."
-    );
-
-}
-    // =========================
-    // THÊM NGUYÊN NHÂN
-    // =========================
-
-    const nguyenNhanBoSung = [
-
-        "Ảnh hưởng nước lũ",
-        "Nguy cơ nước bạc",
-        "Rong tảo phát triển mạnh",
-        "Thức ăn dư thừa tích tụ",
-        "Bùn đáy tích tụ",
-        "Xuất hiện khí độc tầng đáy",
-        "Nắng nóng kéo dài",
-        "Mưa lớn liên tục",
-        "Thủy triều bất thường",
-        "Thiếu lưu thông nước",
-        "Ô nhiễm hữu cơ cục bộ",
-        "Chất lượng nước suy giảm",
-        "Nguy cơ thiếu oxy hòa tan"
-
-    ];
-
-    if (Math.random() > 0.3) {
-
-        nguyenNhan.push(
-
-            nguyenNhanBoSung[
-                Math.floor(
-                    Math.random() *
-                    nguyenNhanBoSung.length
-                )
-            ]
-
-        );
-
+    if (nhietDo > 0) {
+        if (nhietDo < 24) {
+            nguyenNhan.push(`Nhiệt độ nước thấp (${nhietDo.toFixed(1)} độ C), dưới ngưỡng cần cảnh giác.`);
+        } else if (nhietDo > 34) {
+            nguyenNhan.push(`Nhiệt độ nước cao (${nhietDo.toFixed(1)} độ C), có thể gây bất lợi cho tôm.`);
+        } else if (nhietDo > 32) {
+            nguyenNhan.push(`Nhiệt độ nước đang cao (${nhietDo.toFixed(1)} độ C), cần theo dõi sát.`);
+        }
     }
 
-    // =========================
-    // LƯU LỊCH SỬ
-    // =========================
+    if (doDuc > 750) {
+        nguyenNhan.push(`Độ đục rất cao (${doDuc.toFixed(0)} NTU), nước có dấu hiệu nhiều chất lơ lửng.`);
+    } else if (doDuc > 500) {
+        nguyenNhan.push(`Độ đục cao (${doDuc.toFixed(0)} NTU), cần kiểm tra nguồn gây đục và chất lượng nước.`);
+    } else if (doDuc > 250) {
+        nguyenNhan.push(`Độ đục đang tăng (${doDuc.toFixed(0)} NTU), cần tiếp tục theo dõi.`);
+    }
+
+    // TDS được hiểu là tổng chất rắn hòa tan (ppm), không gọi là độ mặn.
+    if (doMan > 0 && doMan < 200) {
+        nguyenNhan.push(`TDS thấp (${doMan.toFixed(0)} ppm), dưới ngưỡng tối thiểu đã đặt cho hệ thống.`);
+    }
+
+    if (coDuLieuCamBien && doOxy < 1) {
+        nguyenNhan.push(`Oxy hòa tan rất thấp (${doOxy.toFixed(2)} mg/l), nguy cơ thiếu oxy nghiêm trọng.`);
+    } else if (coDuLieuCamBien && doOxy < 3) {
+        nguyenNhan.push(`Oxy hòa tan thấp (${doOxy.toFixed(2)} mg/l), cần tăng cường sục khí.`);
+    } else if (doOxy >= 3 && doOxy < 5) {
+        nguyenNhan.push(`Oxy hòa tan chưa đạt mốc 5 mg/l (${doOxy.toFixed(2)} mg/l), cần duy trì sục khí và theo dõi.`);
+    }
+
+    if (!coDuLieuCamBien) {
+        nguyenNhan.push("Chưa có dữ liệu cảm biến hợp lệ để xác định nguyên nhân rủi ro.");
+    } else if (nguyenNhan.length === 0) {
+        nguyenNhan.push("Các thông số cảm biến hiện tại chưa ghi nhận dấu hiệu bất thường theo những ngưỡng cảnh báo đang cài đặt.");
+    }
+
+    // =====================================================
+    // 2. LƯU LỊCH SỬ PHỤC VỤ BIỂU ĐỒ VÀ NHẬN ĐỊNH XU HƯỚNG
+    // =====================================================
 
     riskHistory.push(risk);
+    dataHistory.push({ nhietDo, doDuc, doMan, doOxy, risk });
 
-    dataHistory.push({
+    if (riskHistory.length > 20) riskHistory.shift();
+    if (dataHistory.length > 20) dataHistory.shift();
 
-        nhietDo,
-        doDuc,
-        doMan,
-        doOxy,
-        risk
-
-    });
-
-    if (riskHistory.length > 20)
-        riskHistory.shift();
-
-    if (dataHistory.length > 20)
-        dataHistory.shift();
-
-    chart.data.labels =
-
-        riskHistory.map(
-
-            (item, index) => index + 1
-
-        );
-
-    chart.data.datasets[0].data =
-
-        riskHistory;
-
+    chart.data.labels = riskHistory.map((item, index) => index + 1);
+    chart.data.datasets[0].data = riskHistory;
     chart.update();
-
     capNhatBang();
 
-    // =========================
-    // PHÂN LOẠI
-    // =========================
+    // =====================================================
+    // 3. PHÂN LOẠI AI RISK - GIỮ NGUYÊN NGƯỠNG CŨ CỦA WEBSITE
+    // =====================================================
 
     let ketQua = "";
 
     if (risk <= 50) {
+        ketQua = "🟢 BÌNH THƯỜNG";
+        document.getElementById("den").style.background = "limegreen";
+        document.getElementById("textTrangThai").innerHTML = "BÌNH THƯỜNG";
+    } else if (risk < 70) {
+        ketQua = "🟡 CẢNH BÁO";
+        document.getElementById("den").style.background = "gold";
+        document.getElementById("textTrangThai").innerHTML = "CẢNH BÁO";
+    } else {
+        ketQua = "🔴 NGUY HIỂM";
+        document.getElementById("den").style.background = "red";
+        document.getElementById("textTrangThai").innerHTML = "NGUY HIỂM";
+    }
 
-    ketQua = "🟢 BÌNH THƯỜNG";
+    // =====================================================
+    // 4. KHUYẾN NGHỊ ĐIỀU KHIỂN VÀ XỬ LÝ
+    // Khuyến nghị không tự gửi lệnh; việc điều khiển vẫn theo AUTO/MANUAL.
+    // =====================================================
 
-    document.getElementById("den").style.background = "limegreen";
+    if (!coDuLieuCamBien) {
+        khuyenNghi.push("Kiểm tra kết nối cảm biến, ESP32 và dữ liệu Firebase trước khi đưa ra quyết định điều khiển.");
+    } else {
+        if (doOxy < 3) {
+            khuyenNghi.push("Ưu tiên bật hoặc duy trì máy sục khí ở mức phù hợp; kiểm tra hoạt động của động cơ và nguồn điện.");
+        } else if (doOxy >= 3 && doOxy < 5) {
+            khuyenNghi.push("Duy trì sục khí và theo dõi DO cho đến khi đạt mốc mục tiêu 5 mg/l.");
+        }
+        if (doOxy < 1) {
+            khuyenNghi.push("Cảnh báo khẩn: kiểm tra ngay hệ thống cấp khí, thiết bị sục khí và tình trạng ao nuôi.");
+        }
+        if (nhietDo > 34) {
+            khuyenNghi.push("Kiểm tra nhiệt độ nước, xem xét biện pháp giảm nhiệt phù hợp và tránh thay đổi môi trường đột ngột.");
+        } else if (nhietDo > 32) {
+            khuyenNghi.push("Theo dõi nhiệt độ thường xuyên; kiểm tra điều kiện che phủ và lưu thông nước.");
+        }
+        if (nhietDo > 0 && nhietDo < 24) {
+            khuyenNghi.push("Theo dõi biến động nhiệt độ và hạn chế các thao tác làm tôm bị sốc nhiệt.");
+        }
+        if (doDuc > 750) {
+            khuyenNghi.push("Kiểm tra nguồn gây đục và chất lượng nước; chỉ vận hành bơm/thay nước khi đã đánh giá nguồn nước cấp phù hợp.");
+        } else if (doDuc > 500) {
+            khuyenNghi.push("Kiểm tra độ đục và theo dõi lại sau khi hệ thống xử lý hoặc lưu thông nước hoạt động.");
+        }
+        if (doMan > 0 && doMan < 200) {
+            khuyenNghi.push("Kiểm tra lại cảm biến TDS và nguồn nước; không điều chỉnh nước chỉ dựa trên một lần đo.");
+        }
 
-    document.getElementById("textTrangThai").innerHTML =
-        "BÌNH THƯỜNG";
+        if (risk >= 70) {
+            khuyenNghi.push("AI Risk đang ở mức nguy hiểm: kiểm tra trực tiếp các thông số, thiết bị và tình trạng ao nuôi; ưu tiên xử lý nguyên nhân bất thường đã được cảm biến ghi nhận.");
+        } else if (risk > 50) {
+            khuyenNghi.push("AI Risk đang ở mức cảnh báo: tăng tần suất theo dõi các cảm biến và chuẩn bị phương án xử lý nếu chỉ số tiếp tục tăng.");
+        }
 
-}
-else if (risk < 70) {
+        if (khuyenNghi.length === 0) {
+            khuyenNghi.push("Tiếp tục duy trì chế độ vận hành hiện tại và theo dõi định kỳ các thông số môi trường.");
+        }
+    }
 
-    ketQua = "🟡 CẢNH BÁO";
+    // =====================================================
+    // 5. DỰ BÁO XU HƯỚNG TỪ LỊCH SỬ ĐÃ GHI NHẬN
+    // Chỉ nhận định xu hướng; không khẳng định dự báo tương lai chính xác.
+    // =====================================================
 
-    document.getElementById("den").style.background = "gold";
+    let duBao = "";
+    const lichSuTruoc = dataHistory.slice(0, -1);
 
-    document.getElementById("textTrangThai").innerHTML =
-        "CẢNH BÁO";
+    if (lichSuTruoc.length < 2) {
+        duBao = "Chưa đủ dữ liệu lịch sử để nhận định xu hướng. Hãy tiếp tục ghi nhận và phân tích các lần đo tiếp theo. Kết quả hiện tại chỉ phản ánh trạng thái tại thời điểm đo.";
+    } else {
+        const ganDay = lichSuTruoc.slice(-3);
+        const riskTruoc = ganDay.reduce((sum, item) => sum + item.risk, 0) / ganDay.length;
+        const chenhlechRisk = risk - riskTruoc;
 
-}
-else {
+        if (chenhlechRisk > 5) {
+            duBao = `AI Risk đang tăng so với trung bình các lần ghi nhận gần đây (tăng khoảng ${chenhlechRisk.toFixed(1)} điểm). Nếu các thông số bất lợi tiếp tục diễn biến theo chiều hướng này, mức rủi ro có thể tăng; cần theo dõi sát và xử lý nguyên nhân đã xác định.`;
+        } else if (chenhlechRisk < -5) {
+            duBao = `AI Risk đang giảm so với trung bình các lần ghi nhận gần đây (giảm khoảng ${Math.abs(chenhlechRisk).toFixed(1)} điểm). Môi trường có dấu hiệu cải thiện, nhưng cần tiếp tục theo dõi để xác nhận xu hướng ổn định.`;
+        } else {
+            duBao = `AI Risk tương đối ổn định so với các lần ghi nhận gần đây (chênh lệch khoảng ${Math.abs(chenhlechRisk).toFixed(1)} điểm). Chưa ghi nhận biến động rõ rệt; tiếp tục theo dõi các thông số cảm biến.`;
+        }
+    }
 
-    ketQua = "🔴 NGUY HIỂM";
+    if (!coDuLieuCamBien) {
+        duBao = "Chưa có dữ liệu cảm biến hợp lệ. Hệ thống chưa thể nhận định xu hướng môi trường.";
+    }
 
-    document.getElementById("den").style.background = "red";
+    // =====================================================
+    // 6. HIỂN THỊ KẾT QUẢ
+    // =====================================================
 
-    document.getElementById("textTrangThai").innerHTML =
-        "NGUY HIỂM";
-
-}
-// =========================
-// KHUYẾN NGHỊ AI
-// =========================
-
-let dsKhuyenNghi = [];
-
-if (risk <= 50) {
-
-    dsKhuyenNghi = [
-
-        "Môi trường đang ở mức an toàn.",
-        "Tiếp tục duy trì chế độ chăm sóc hiện tại.",
-        "Cho ăn theo khẩu phần bình thường.",
-        "Theo dõi các chỉ số môi trường định kỳ."
-
-    ];
-
-}
-else if (risk < 70) {
-
-    dsKhuyenNghi = [
-
-        "Giảm 10–20% lượng thức ăn.",
-        "Kiểm tra chất lượng nước và vệ sinh lồng nuôi.",
-        "Theo dõi diễn biến môi trường trong 2–3 giờ tới.",
-        "Chuẩn bị phương án xử lý nếu chỉ số Risk tiếp tục tăng."
-
-    ];
-
-}
-else {
-
-    dsKhuyenNghi = [
-
-        "Ngừng cho ăn tạm thời.",
-        "Nâng lồng nuôi hoặc di chuyển đến vùng nước an toàn nếu cần.",
-        "Tăng cường lưu thông nước và kiểm tra tầng đáy.",
-        "Triển khai ngay các biện pháp xử lý môi trường."
-
-    ];
-
-}
-
-khuyenNghi = dsKhuyenNghi;
-// =========================
-// DỰ BÁO
-// =========================
-
-let duBao = "";
-
-if (risk <= 50) {
-
-    duBao =
-        "Môi trường đang ổn định, các chỉ số dự kiến tiếp tục duy trì trong ngưỡng an toàn nếu điều kiện thời tiết không có biến động lớn.";
-
-}
-else if (risk < 70) {
-
-    duBao =
-        "Một hoặc nhiều chỉ số môi trường đang có xu hướng bất lợi. Nếu không được theo dõi và xử lý kịp thời, chỉ số Risk có thể tiếp tục tăng trong thời gian tới.";
-
-}
-else {
-
-    duBao =
-        "Nguy cơ môi trường tiếp tục xấu đi ở mức cao. Nếu không triển khai biện pháp xử lý ngay, tôm hùm có thể bị sốc môi trường, giảm bắt mồi và tăng nguy cơ phát sinh dịch bệnh.";
+    document.getElementById("ketqua").innerHTML = ketQua;
+    document.getElementById("nguyennhan").innerHTML = nguyenNhan.join("<br>");
+    document.getElementById("khuyennghi").innerHTML = khuyenNghi.join("<br>");
+    document.getElementById("dubao").innerHTML = duBao;
 
 }
 
-document.getElementById("dubao").innerHTML =
-    duBao;
-// =========================
-// HIỂN THỊ KẾT QUẢ
-// =========================
-
-document.getElementById("ketqua").innerHTML =
-    ketQua;
-
-document.getElementById("nguyennhan").innerHTML =
-    nguyenNhan.join("<br>");
-
-document.getElementById("khuyennghi").innerHTML =
-    khuyenNghi.join("<br>");
-
-}
 //=====================================
 // Cập nhật vị trí con trỏ Gauge
 //=====================================
