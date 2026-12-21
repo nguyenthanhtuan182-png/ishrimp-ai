@@ -555,8 +555,8 @@ function renderDeviceControls() {
     document.getElementById("autoModeBtn").classList.toggle("active", !manual);
     document.getElementById("manualModeBtn").classList.toggle("active", manual);
     document.getElementById("controlModeHelp").textContent = manual
-        ? "Chế độ MANUAL: lệnh trên website ưu tiên điều khiển bơm, động cơ và tốc độ."
-        : "Chế độ AUTO: ESP32 tự điều khiển bơm và động cơ sục khí theo cảm biến.";
+        ? "Chế độ Điều khiển qua phần mềm-Lệnh trên website ưu tiên điều khiển bơm, động cơ và tốc độ."
+        : "Chế độ tự động-ESP32 tự điều khiển bơm và động cơ tạo Oxi theo cảm biến.";
 
     const pumpBtn = document.getElementById("pumpToggleBtn");
     const aeratorBtn = document.getElementById("aeratorToggleBtn");
