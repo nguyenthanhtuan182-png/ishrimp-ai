@@ -271,12 +271,12 @@ function phanTich() {
         khuyenNghi.push("Kiểm tra kết nối cảm biến, ESP32 và dữ liệu Firebase trước khi đưa ra quyết định điều khiển.");
     } else {
         if (doOxy < 3) {
-            khuyenNghi.push("Ưu tiên bật hoặc duy trì máy sục khí ở mức phù hợp; kiểm tra hoạt động của động cơ và nguồn điện.");
+            khuyenNghi.push("Ưu tiên bật hoặc duy trì hệ thống tạo oxi ở mức phù hợp; kiểm tra hoạt động của động cơ và nguồn điện.");
         } else if (doOxy >= 3 && doOxy < 5) {
-            khuyenNghi.push("Duy trì sục khí và theo dõi DO cho đến khi đạt mốc mục tiêu 5 mg/l.");
+            khuyenNghi.push("Duy trì tạo oxi và theo dõi chỉ số nồng độ oxi cho đến khi đạt mốc mục tiêu 5 mg/l.");
         }
         if (doOxy < 1) {
-            khuyenNghi.push("Cảnh báo khẩn: kiểm tra ngay hệ thống cấp khí, thiết bị sục khí và tình trạng ao nuôi.");
+            khuyenNghi.push("Cảnh báo khẩn: kiểm tra ngay tình trạng không khí xung quanh đìa, thiết bị tạo oxi, nguồn điện và tình trạng ao nuôi.");
         }
         if (nhietDo > 34) {
             khuyenNghi.push("Kiểm tra nhiệt độ nước, xem xét biện pháp giảm nhiệt phù hợp và tránh thay đổi môi trường đột ngột.");
