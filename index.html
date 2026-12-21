@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TomSongCau - iSHRIMP AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- TIÊU ĐỀ -->
+    <!-- ========================= -->
+
+   <div class="project-header">
+
+    <div class="school-name">
+        TRƯỜNG TIỂU HỌC VÀ TRUNG HỌC CƠ SỞ LÊ THÁNH TÔNG
+    </div>
+
+    <div class="project-title">
+        NUÔI TÔM SÚ - TÔM THẺ
+    </div>
+
+    <div class="project-name">
+        iSHRIMP AI
+    </div>
+
+    <div class="project-description">
+        HỆ THỐNG GIÁM SÁT VÀ ĐIỀU KHIỂN NUÔI TÔM THÔNG MINH
+    </div>
+
+    <div class="project-members">
+
+        <div>
+            <strong>HỌC SINH THỰC HIỆN</strong>
+            <p>Nguyễn Văn Nhật - Lớp 9A</p>
+            <p>Nguyễn Thị Thùy Dương - Lớp 9B</p>
+        </div>
+
+        <div>
+            <strong>GIÁO VIÊN HƯỚNG DẪN</strong>
+            <p>Nguyễn Thanh Tuấn</p>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ========================= -->
+    <!-- MENU -->
+    <!-- ========================= -->
+
+    <div class="menu">
+
+        <a href="#"
+           onclick="showPage('home');return false;">
+
+            🏠 Trang chủ
+
+        </a>
+
+        <a href="#"
+           onclick="showPage('about');return false;">
+
+            ℹ️ Giới thiệu
+
+        </a>
+
+        <a href="#"
+           onclick="showPage('map');return false;">
+
+            🗺️ Bản đồ vùng nuôi
+
+        </a>
+
+        <a href="#"
+           onclick="showPage('data');return false;">
+
+            📊 Dữ liệu
+
+        </a>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TRANG CHỦ -->
+    <!-- ===================================== -->
+
+    <div id="homePage">
+
+        <!-- ========================= -->
+        <!-- THÔNG SỐ -->
+        <!-- ========================= -->
+
+        <div class="grid">
+        <!-- ========================= -->
+        <!-- NHIỆT ĐỘ NƯỚC -->
+        <!-- ========================= -->
+
+        <div class="card sensor-card">
+
+            <h3>
+
+                Nhiệt độ nước
+
+            </h3>
+
+            <div class="sensor-row">
+
+                <div class="sensor-value">
+
+                    <span id="nhietdo"
+                          class="temp">
+
+                        28 độ C
+
+                    </span>
+
+                </div>
+
+                <div class="sensor-gauge">
+
+                   <div class="gauge-scale">
+
+    <span>20</span>
+    <span>26</span>
+    <span>28</span>
+    <span>30</span>
+    <span>32</span>
+    <span>34</span>
+    <span>40</span>
+
+</div>
+
+                    <div class="gauge-track">
+
+                        <div class="gauge-safe"></div>
+
+                        <div id="tempPointer"
+                             class="gauge-pointer">
+                        </div>
+
+                       <div class="gauge-standard temp-standard"></div>
+
+                    </div>
+
+                    <div class="gauge-label temp-label">
+
+                        <span>
+
+                            Chuẩn 28 độ C
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- ========================= -->
+        <!-- ĐỘ ĐỤC -->
+        <!-- ========================= -->
+
+        <div class="card sensor-card">
+
+            <h3>
+
+                Độ đục
+
+            </h3>
+
+            <div class="sensor-row">
+
+                <div class="sensor-value">
+
+                    <span id="doduc"
+                          class="turbidity">
+
+                        45 ntu
+
+                    </span>
+
+                </div>
+
+                <div class="sensor-gauge">
+
+                   <div class="gauge-scale">
+
+    <span>0</span>
+    <span>250</span>
+    <span>500</span>
+    <span>750</span>
+    <span>1000</span>
+
+</div>
+
+                    <div class="gauge-track">
+
+                        <div class="gauge-safe"></div>
+
+                        <div id="turbidityPointer"
+                             class="gauge-pointer">
+                        </div>
+
+                        <div class="gauge-standard turbidity-standard"></div>
+                    </div>
+
+                    <div class="gauge-label turbidity-label">
+
+                        <span>
+
+                            Chuẩn 200 ntu
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- ========================= -->
+        <!-- ĐỘ MẶN -->
+        <!-- ========================= -->
+
+        <div class="card sensor-card">
+
+            <h3>
+
+                Độ mặn (TDS)
+
+            </h3>
+
+            <div class="sensor-row">
+
+                <div class="sensor-value">
+
+                    <span id="doman"
+                          class="salinity">
+
+                        32‰
+
+                    </span>
+
+                </div>
+
+                <div class="sensor-gauge">
+
+                    <div class="gauge-scale">
+
+    <span>0</span>
+    <span>200</span>
+    <span>600</span>
+    <span>1100</span>
+    <span>1500</span>
+
+</div>
+
+                    <div class="gauge-track">
+
+                        <div class="gauge-safe"></div>
+
+                        <div id="salinityPointer"
+                             class="gauge-pointer">
+                        </div>
+
+                        <div class="gauge-standard salinity-standard"></div>
+
+                    </div>
+
+                    <div class="gauge-label salinity-label">
+
+                        <span>
+
+                            Chuẩn 1100 ppm
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- ========================= -->
+        <!-- OXY HÒA TAN (DO) -->
+        <!-- ========================= -->
+        <div class="card sensor-card do-card">
+            <h3>Oxy hòa tan (DO)</h3>
+            <div class="sensor-row">
+                <div class="sensor-value">
+                    <span id="doValue" class="dissolved-oxygen">0.0 mg/l</span>
+                </div>
+                <div class="sensor-gauge">
+                    <div class="gauge-scale">
+                        <span>0</span>
+                        <span>2</span>
+                        <span>4</span>
+                        <span>6</span>
+                        <span>8</span>
+                        <span>10</span>
+                        <span>12</span>
+                    </div>
+                    <div class="gauge-track">
+                        <div class="gauge-safe"></div>
+                        <div id="doPointer" class="gauge-pointer"></div>
+                        <div class="gauge-standard do-standard"></div>
+                    </div>
+                    <div class="gauge-label do-label">
+                        
+                    <span>Chuẩn 5mg/l</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- CHỈ SỐ AI RISK -->
+    <!-- ========================= -->
+    <div class="card sensor-card risk-card">
+        <h3>Chỉ số AI Risk</h3>
+        <div class="sensor-row">
+            <div class="sensor-value">
+                <span id="risk" class="risk">0</span>
+            </div>
+            <div class="sensor-gauge">
+                <div class="gauge-scale">
+                    <span>0</span>
+                    <span>50</span>
+                    <span>70</span>
+                    <span>85</span>
+                    <span>100</span>
+                </div>
+                <div class="gauge-track">
+                    <div class="gauge-safe"></div>
+                    <div id="riskPointer" class="gauge-pointer"></div>
+                    <div class="gauge-standard risk-standard" style="left:50% !important; transform:translateX(-50%);"></div>
+                </div>
+                <div class="gauge-label risk-label">
+                    <span>Chỉ số tổng hợp 0–100 · mốc chuẩn: 50</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- NÚT PHÂN TÍCH -->
+    <!-- ========================= -->
+
+    <button onclick="phanTich()">
+
+        Phân tích môi trường
+
+    </button>
+
+    <!-- ========================= -->
+    <!-- TRẠNG THÁI -->
+    <!-- ========================= -->
+
+    <div id="trangthai">
+
+        <div id="den"></div>
+
+        <h2 id="textTrangThai">
+
+            CHƯA ĐÁNH GIÁ
+
+        </h2>
+
+    </div>
+    <!-- ========================= -->
+    <!-- KẾT QUẢ -->
+    <!-- ========================= -->
+
+    <div id="ketqua">
+
+        Chưa có dữ liệu
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- KHUYẾN NGHỊ AI -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <h3>
+
+            Khuyến nghị AI
+
+        </h3>
+
+        <div id="khuyennghi">
+
+            Chưa có dữ liệu
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- NGUYÊN NHÂN -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <h3>
+
+            Nguyên nhân gây rủi ro
+
+        </h3>
+
+        <div id="nguyennhan">
+
+            Chưa có dữ liệu
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- DỰ BÁO -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <h3>
+
+            Dự báo xu hướng AI
+
+        </h3>
+
+        <div id="dubao">
+
+            Chưa có dữ liệu
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- BIỂU ĐỒ -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <h3>
+
+            Biểu đồ Chỉ số rủi ro
+
+        </h3>
+
+        <canvas id="myChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- GIỚI THIỆU -->
+<!-- ===================================== -->
+ <div id="aboutPage"
+     class="page">
+
+    <div class="card about">
+
+        <h1>
+
+            TÔM HÙM XANH AI
+
+        </h1>
+
+        <h3>
+
+            Hệ thống giám sát môi trường
+            nuôi tôm hùm thông minh
+
+        </h3>
+
+        <hr>
+
+        <p>
+
+            TÔM HÙM XANH AI là hệ thống
+            ứng dụng trí tuệ nhân tạo (AI)
+            kết hợp cảm biến môi trường
+            nhằm giám sát chất lượng nước
+            trong vùng nuôi tôm hùm.
+
+        </p>
+
+        <p>
+
+            Hệ thống tự động thu thập dữ liệu,
+            đánh giá rủi ro môi trường,
+            phân tích nguyên nhân,
+            dự báo xu hướng và đưa ra
+            khuyến nghị hỗ trợ người nuôi.
+
+        </p>
+
+        <h2>
+
+            Chức năng chính
+
+        </h2>
+
+        <ul>
+
+            <li>✔ Giám sát nhiệt độ nước</li>
+
+            <li>✔ Giám sát độ đục</li>
+
+            <li>✔ Giám sát độ mặn</li>
+
+            <li>✔ AI Risk Index</li>
+
+            <li>✔ AI phân tích nguyên nhân</li>
+
+            <li>✔ AI dự báo xu hướng</li>
+
+            <li>✔ AI khuyến nghị xử lý</li>
+
+            <li>✔ Biểu đồ theo dõi lịch sử</li>
+
+            <li>✔ Quản lý dữ liệu vùng nuôi</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- BẢN ĐỒ VÙNG NUÔI -->
+<!-- ===================================== -->
+ <div id="mapPage" class="page">
+
+    <div class="card">
+
+        <h2 style="
+            text-align:center;
+            color:#0077cc;
+            margin-bottom:20px;
+        ">
+
+            🗺️ Bản đồ vùng nuôi Tôm Hùm Xanh AI
+
+            <br>
+
+            <span style="
+                font-size:16px;
+                color:#666;
+                font-weight:normal;
+            ">
+
+                Dự án của Nguyễn Thanh Tuấn - Sông Cầu
+
+            </span>
+
+        </h2>
+
+        <iframe
+            src="https://maps.google.com/maps?q=Vinh%20Xuan%20Dai%20Phu%20Yen&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="500"
+            style="
+                border:0;
+                border-radius:12px;
+                box-shadow:0 3px 10px rgba(0,0,0,0.15);
+            "
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <div style="
+            margin-top:20px;
+            padding:18px;
+            background:#f5faff;
+            border-left:6px solid #0077cc;
+            border-radius:10px;
+            line-height:2;
+        ">
+
+            <h3 style="
+                color:#0077cc;
+                margin-bottom:10px;
+            ">
+
+                📍 Kế hoạch phát triển hệ thống
+
+            </h3>
+
+            <p style="
+                font-size:16px;
+                line-height:1.8;
+            ">
+
+                🔵 Giai đoạn hiện tại:
+                Hiển thị khu vực nuôi tôm hùm trên Google Maps.
+
+                <br><br>
+
+                🔵 Giai đoạn tiếp theo:
+                Các lồng nuôi sẽ được tích hợp ESP32 và các cảm biến môi trường nước.
+
+                <br><br>
+
+                🔵 Bản đồ sẽ hiển thị:
+
+                Nhiệt độ nước,
+                độ đục,
+                độ mặn hoặc chất lượng nước TDS,
+                chỉ số AI Risk Index.
+
+                <br><br>
+
+                🟢 AI sẽ tự động:
+
+                <br>
+
+                • Phân tích nguyên nhân rủi ro cho từng khu vực lồng nuôi.
+
+                <br>
+
+                • Dự báo xu hướng môi trường khu vực lồng nuôi.
+
+                <br>
+
+                • Đề xuất biện pháp xử lý hiệu quả.
+
+                <br>
+
+                • Cảnh báo sớm nguy cơ dịch bệnh.
+
+                <br>
+
+                • Điều khiển quạt tạo dòng nước.
+
+                <br>
+
+                • Điều khiển nâng hạ lồng nuôi.
+
+            </p>
+
+        </div>
+
+        <div style="
+            margin-top:20px;
+            background:#eef8ee;
+            border-left:6px solid #2ecc71;
+            padding:18px;
+            border-radius:10px;
+        ">
+
+            <h3 style="color:#27ae60;">
+
+                🔵 Tầm nhìn Tôm Hùm Xanh AI
+
+            </h3>
+
+            <p style="
+                font-size:16px;
+                line-height:1.8;
+                margin-top:10px;
+            ">
+
+                Trong tương lai, mỗi lồng nuôi sẽ được gắn mã định danh
+                và hiển thị trực tiếp trên bản đồ.
+
+                Người nuôi có thể theo dõi trạng thái từng lồng nuôi theo thời gian thực,
+                nhận cảnh báo AI ngay trên điện thoại hoặc máy tính.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- DỮ LIỆU -->
+<!-- ===================================== -->
+ <div id="dataPage"
+     class="page">
+
+    <div class="card">
+
+        <h2>
+
+            📊 Dữ liệu giám sát
+
+        </h2>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Lần đo</th>
+
+                    <th>Nhiệt độ</th>
+
+                    <th>Độ đục</th>
+
+                    <th>Độ mặn (TDS)</th>
+
+                    <th>Oxy (DO)</th>
+
+                    <th>AI Risk</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableData">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- FIREBASE -->
+<!-- ========================= -->
+
+<script type="module" src="firebase.js"></script>
+
+<!-- ========================= -->
+<!-- SCRIPT -->
+<!-- ========================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

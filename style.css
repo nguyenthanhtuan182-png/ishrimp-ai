@@ -1,0 +1,1497 @@
+/* ===========================
+   CÀI ĐẶT CHUNG
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#eef4f8;
+
+    color:#333;
+
+    padding:20px;
+
+}
+
+/* ===========================
+   TIÊU ĐỀ
+=========================== */
+
+.logo{
+
+    text-align:center;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    color:#0077cc;
+
+    margin-top:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:18px;
+
+    margin-top:8px;
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   MENU
+=========================== */
+
+.menu{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:30px;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:#0077cc;
+
+    background:white;
+
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.10);
+
+    transition:0.3s;
+
+}
+
+.menu a:hover{
+
+    background:#0077cc;
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================
+   TRẠNG THÁI
+=========================== */
+
+#trangthai{
+
+    text-align:center;
+
+    margin-top:15px;
+
+    margin-bottom:20px;
+
+}
+
+#den{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:gray;
+
+    margin:auto;
+
+    box-shadow:0 0 20px gray;
+
+    transition:0.4s;
+
+}
+
+#textTrangThai{
+
+    margin-top:12px;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+}
+/* ===========================
+   GRID THÔNG SỐ
+=========================== */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,minmax(0,1fr));
+
+    gap:18px;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+
+    margin-bottom:20px;
+
+}
+
+.card h3{
+
+    color:#666;
+
+    font-size:17px;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+.card p{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+/* ===========================
+   MÀU THÔNG SỐ
+=========================== */
+
+.temp{
+
+    color:#e67e22;
+
+}
+
+.turbidity{
+
+    color:#3498db;
+
+}
+
+.salinity{
+
+    color:#8e44ad;
+
+}
+
+.risk{
+
+    color:#e74c3c;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#0077cc;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    margin-bottom:10px;
+
+}
+
+button:hover{
+
+    background:#005fa3;
+
+}
+
+/* ===========================
+   KẾT QUẢ
+=========================== */
+
+#ketqua{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+
+    margin-top:20px;
+
+    margin-bottom:20px;
+
+}
+/* ===========================
+   KHUYẾN NGHỊ
+=========================== */
+
+#khuyennghi{
+
+    background:#f8fbff;
+
+    border-left:6px solid #0077cc;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    line-height:1.9;
+
+    font-size:17px;
+
+}
+
+/* ===========================
+   NGUYÊN NHÂN RỦI RO
+=========================== */
+
+#nguyennhan{
+
+    background:#fffaf0;
+
+    border-left:6px solid #f39c12;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    line-height:2;
+
+    font-size:17px;
+
+    color:#333;
+
+}
+
+/* ===========================
+   DỰ BÁO
+=========================== */
+
+#dubao{
+
+    background:#f5fff8;
+
+    border-left:6px solid #2ecc71;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    line-height:1.9;
+
+    font-size:17px;
+
+}
+
+/* ===========================
+   BIỂU ĐỒ
+=========================== */
+
+canvas{
+
+    width:100% !important;
+
+    max-height:350px;
+
+}
+
+/* ===========================
+   GIỚI THIỆU
+=========================== */
+
+.about{
+
+    text-align:center;
+
+}
+
+.about h1{
+
+    color:#0077cc;
+
+    margin-bottom:15px;
+
+}
+
+.about h2{
+
+    color:#0077cc;
+
+    margin-top:25px;
+
+    margin-bottom:10px;
+
+}
+
+.about h3{
+
+    color:#666;
+
+    margin-bottom:20px;
+
+}
+
+.about p{
+
+    text-align:justify;
+
+    line-height:1.8;
+
+    margin-top:12px;
+
+    font-size:17px;
+
+}
+
+.about ul{
+
+    text-align:left;
+
+    margin-top:15px;
+
+    padding-left:25px;
+
+    line-height:2;
+
+    font-size:17px;
+
+}
+
+/* ===========================
+   BẢN ĐỒ
+=========================== */
+
+.map-image{
+
+    width:100%;
+
+    margin-top:15px;
+
+    border-radius:12px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+}
+
+/* ===========================
+   BẢNG DỮ LIỆU
+=========================== */
+
+.table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:15px;
+
+}
+
+.table th{
+
+    background:#0077cc;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+.table td{
+
+    border:1px solid #ddd;
+
+    padding:12px;
+
+    text-align:center;
+
+}
+
+.table tr:nth-child(even){
+
+    background:#f8f8f8;
+
+}
+
+.table tr:hover{
+
+    background:#eef6ff;
+
+}
+
+/* ===========================
+   TRANG PHỤ
+=========================== */
+
+.page{
+
+    display:none;
+
+}
+
+/* ===========================
+   ĐƯỜNG KẺ
+=========================== */
+
+hr{
+
+    border:none;
+
+    border-top:1px solid #ddd;
+
+    margin:20px 0;
+
+}
+/*=============================
+ SENSOR CARD
+=============================*/
+
+.sensor-row{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+}
+
+.sensor-value{
+
+    width:120px;
+
+    text-align:center;
+
+}
+
+.sensor-value span{
+
+    font-size:38px;
+
+    font-weight:bold;
+
+}
+
+.sensor-gauge{
+
+    flex:1;
+
+}
+
+.gauge-scale{
+
+    position:relative;
+
+    height:18px;
+
+    margin-bottom:8px;
+
+    font-size:12px;
+
+    color:#666;
+
+}
+
+.gauge-scale span{
+
+    position:absolute;
+
+    transform:translateX(-50%);
+
+}
+
+/* Giá trị đầu */
+
+.gauge-scale span:first-child{
+
+    left:0%;
+
+    transform:none;
+
+}
+
+/* Giá trị cuối */
+
+.gauge-scale span:last-child{
+
+    left:100%;
+
+}
+
+/*==============================
+   THANG CHIA GAUGE
+==============================*/
+
+.gauge-scale{
+
+    position:relative;
+    height:22px;
+    margin-bottom:12px;
+
+}
+
+.gauge-scale span{
+
+    position:absolute;
+    transform:translateX(-50%);
+    font-size:15px;
+    color:#555;
+    font-weight:600;
+
+}
+
+/*==============================
+ NHIỆT ĐỘ
+20 - 26 - 28 - 30 - 32 - 34 - 40
+==============================*/
+
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(1){left:0%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(2){left:30%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(3){left:40%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(4){left:50%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(5){left:60%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(6){left:70%;}
+.sensor-card:nth-child(1) .gauge-scale span:nth-child(7){left:100%;}
+
+
+/*==============================
+ ĐỘ ĐỤC
+0 -250 -500 -750 -1000
+==============================*/
+
+.sensor-card:nth-child(2) .gauge-scale span:nth-child(1){left:0%;}
+.sensor-card:nth-child(2) .gauge-scale span:nth-child(2){left:25%;}
+.sensor-card:nth-child(2) .gauge-scale span:nth-child(3){left:50%;}
+.sensor-card:nth-child(2) .gauge-scale span:nth-child(4){left:75%;}
+.sensor-card:nth-child(2) .gauge-scale span:nth-child(5){left:100%;}
+
+
+/*==============================
+ ĐỘ MẶN
+20 -24 -28 -32 -35 -40
+==============================*/
+
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(1){left:0%;}
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(2){left:20%;}
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(3){left:40%;}
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(4){left:60%;}
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(5){left:75%;}
+.sensor-card:nth-child(3) .gauge-scale span:nth-child(6){left:100%;}
+
+
+/*==============================
+ RISK
+0 -50 -70 -85 -100
+==============================*/
+
+.risk-card .gauge-scale span:nth-child(1){left:0%;}
+.risk-card .gauge-scale span:nth-child(2){left:50%;}
+.risk-card .gauge-scale span:nth-child(3){left:70%;}
+.risk-card .gauge-scale span:nth-child(4){left:85%;}
+.risk-card .gauge-scale span:nth-child(5){left:100%;}
+
+.gauge-track{
+
+    position:relative;
+
+    height:12px;
+
+    border-radius:25px;
+
+    background:#dfe6e9;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.5),
+        0 2px 5px rgba(0,0,0,.12);
+
+}
+
+.gauge-safe{
+
+    width:100%;
+
+    height:100%;
+
+    border-radius:25px;
+
+}
+/* ===========================
+   GAUGE NHIỆT ĐỘ
+=========================== */
+
+.sensor-card:nth-child(1) .gauge-safe{
+
+    background:linear-gradient(
+        to right,
+        #0b8f2d 0%,
+        #0b8f2d 20%,
+
+        #7ed957 20%,
+        #7ed957 40%,
+
+        #fdd835 40%,
+        #fdd835 60%,
+
+        #fb8c00 60%,
+        #fb8c00 80%,
+
+        #e53935 80%,
+        #e53935 100%
+    );
+
+}
+
+/*==================================================
+GAUGE NHIỆT ĐỘ
+==================================================*/
+
+.sensor-card:nth-child(1) .gauge-safe{
+
+    background:linear-gradient(
+        to right,
+
+        #FFD54F 0%,
+        #FFE082 20%,
+
+        #9CCC65 30%,
+        #43A047 40%,
+        #66BB6A 50%,
+
+        #FFD54F 60%,
+
+        #FB8C00 75%,
+
+        #E53935 100%
+    );
+
+}
+
+
+/*==================================================
+GAUGE ĐỘ ĐỤC
+==================================================*/
+
+.sensor-card:nth-child(2) .gauge-safe{
+
+    background:linear-gradient(
+        to right,
+
+        #43A047 0%,
+
+        #7CB342 20%,
+
+        #FFD54F 45%,
+
+        #FB8C00 70%,
+
+        #E53935 100%
+    );
+
+}
+
+
+/*==================================================
+GAUGE ĐỘ MẶN
+==================================================*/
+
+.sensor-card:nth-child(3) .gauge-safe{
+
+    background:linear-gradient(
+        to right,
+
+        #E53935 0%,
+
+        #FB8C00 25%,
+
+        #66BB6A 45%,
+
+        #43A047 60%,
+
+        #FFD54F 100%
+    );
+
+}
+
+
+/*==================================================
+GAUGE RISK
+==================================================*/
+
+.risk-card .gauge-safe{
+
+    background:linear-gradient(
+        to right,
+
+        #43A047 0%,
+
+        #66BB6A 35%,
+
+        #FFD54F 60%,
+
+        #FB8C00 80%,
+
+        #E53935 100%
+    );
+
+}
+.gauge-pointer{
+
+    position:absolute;
+
+    left:0;
+
+    top:-7px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:4px solid #2980b9;
+
+    box-shadow:
+    0 0 8px rgba(0,0,0,.3);
+
+    transform:translateX(-50%);
+
+    transition:left .5s;
+
+}
+
+.gauge-standard{
+
+    position:absolute;
+
+    left:20%;
+
+    top:-5px;
+
+    width:3px;
+
+    height:18px;
+
+    background:#222;
+
+}
+/* ===========================
+   VỊ TRÍ VẠCH CHUẨN
+=========================== */
+
+.temp-standard{
+
+    left:40%;
+
+}
+
+.turbidity-standard{
+
+    left:20%;
+
+}
+
+.salinity-standard{
+
+    left:60%;
+
+}
+
+.risk-standard{
+    /* Mốc chuẩn AI Risk = 50 trên thang 0–100 */
+    left:50%;
+}
+.gauge-label{
+
+    text-align:center;
+
+    font-size:12px;
+
+    color:#444;
+
+    margin-top:6px;
+
+}
+/* ===========================
+   VỊ TRÍ CHỮ CHUẨN
+=========================== */
+
+.temp-label,
+.turbidity-label,
+.salinity-label,
+.risk-label{
+
+    position:relative;
+
+    height:18px;
+
+}
+
+.temp-label span{
+
+    position:absolute;
+
+    left:40%;
+
+    transform:translateX(-50%);
+
+}
+
+.turbidity-label span{
+
+    position:absolute;
+
+    left:20%;
+
+    top:6px;
+
+    transform:translateX(-50%);
+
+}
+
+.salinity-label span{
+
+    position:absolute;
+
+    left:60%;
+
+    transform:translateX(-50%);
+
+}
+
+.risk-label span{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+}
+/* Chỉ dùng riêng cho gauge Độ đục */
+
+.turbidity-label{
+
+    position:relative;
+
+    height:18px;
+
+}
+
+.turbidity-label span{
+
+    position:absolute;
+
+    left:20%;
+
+    top:6px;
+
+    transform:translateX(-50%);
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .logo{
+
+        font-size:30px;
+
+    }
+
+    .subtitle{
+
+        font-size:16px;
+
+    }
+
+    .menu{
+
+        gap:10px;
+
+    }
+
+    .menu a{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .card p{
+
+        font-size:22px;
+
+    }
+
+    #textTrangThai{
+
+        font-size:22px;
+
+    }
+
+    .sensor-row{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        gap:12px;
+
+    }
+
+    .sensor-value{
+
+        width:100%;
+
+    }
+
+}
+/* HEADER DU AN iSHRIMP AI */
+
+
+/* =========================================
+   HEADER iSHRIMP AI - OCEAN BLUE DESIGN
+   ========================================= */
+
+.project-header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 30px 35px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        120deg,
+        #052f50 0%,
+        #075985 48%,
+        #087fae 100%
+    );
+
+    box-shadow: 0 8px 24px rgba(0, 55, 90, 0.22);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Ánh sáng trang trí nền */
+
+.project-header::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: -180px;
+    right: -80px;
+    border-radius: 50%;
+    background: rgba(83, 220, 255, 0.12);
+    pointer-events: none;
+}
+
+.project-header::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    bottom: -200px;
+    left: -80px;
+    border-radius: 50%;
+    background: rgba(83, 220, 255, 0.10);
+    pointer-events: none;
+}
+
+.project-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tên trường */
+
+.school-name {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #d8f5ff;
+
+    padding: 9px 20px;
+    margin-bottom: 20px;
+
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.09);
+}
+
+/* Tên lĩnh vực */
+
+.project-title {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+/* Tên dự án */
+
+.project-name {
+    font-size: 43px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #67e4f7;
+    margin: 5px 0 8px;
+
+    text-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+
+/* Mô tả dự án */
+
+.project-description {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #d8f0fa;
+    margin-top: 10px;
+}
+
+/* Khu vực học sinh và giáo viên */
+
+.project-members {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Hai khung thông tin */
+
+.project-members > div {
+    flex: 1 1 260px;
+    max-width: 360px;
+    text-align: left;
+
+    padding: 16px 20px;
+
+    background: rgba(255,255,255,0.96);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+/* Tiêu đề thông tin */
+
+.project-members strong {
+    display: block;
+    color: #075985;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+/* Nội dung thông tin */
+
+.project-members p {
+    color: #29485d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* Tối ưu điện thoại */
+
+@media (max-width: 768px) {
+
+    .project-header {
+        padding: 24px 15px;
+        border-radius: 12px;
+    }
+
+    .school-name {
+        font-size: 12px;
+        letter-spacing: 0.3px;
+        padding: 8px 12px;
+    }
+
+    .project-title {
+        font-size: 25px;
+    }
+
+    .project-name {
+        font-size: 34px;
+    }
+
+    .project-description {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .project-members {
+        gap: 12px;
+    }
+
+    .project-members > div {
+        flex: 1 1 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   FIX FONT & REDESIGN PROJECT INFORMATION
+   ========================================== */
+
+/* Đồng bộ font toàn bộ phần đầu trang */
+.project-header,
+.project-header * {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    box-sizing: border-box;
+}
+
+/* Khu vực chứa hai thẻ */
+.project-members {
+    display: flex !important;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 22px !important;
+    margin-top: 25px !important;
+    padding-top: 22px !important;
+    border-top: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Thiết kế thẻ học sinh và giáo viên */
+.project-members > div {
+    position: relative;
+    flex: 0 1 340px !important;
+    max-width: 380px !important;
+    min-height: 125px;
+
+    padding: 20px 24px 18px 27px !important;
+    text-align: left !important;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #eaf7fc
+    ) !important;
+
+    border: 1px solid #b8e2f2 !important;
+    border-left: 5px solid #20b8df !important;
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 5px 16px rgba(0, 25, 55, 0.15),
+        inset 0 1px 0 #ffffff;
+
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* Hiệu ứng khi rê chuột */
+.project-members > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(0, 40, 75, 0.20);
+}
+
+/* Tiêu đề từng thẻ */
+.project-members strong {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+
+    color: #075985 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 13px !important;
+}
+
+/* Biểu tượng học sinh */
+.project-members > div:first-child strong::before {
+    content: "♙";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+
+    background: #d4f2fb;
+    color: #087fae;
+    font-size: 21px;
+}
+
+/* Biểu tượng giáo viên */
+.project-members > div:last-child strong::before {
+    content: "✦";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+
+    background: #d4f2fb;
+    color: #087fae;
+    font-size: 19px;
+}
+
+/* Nội dung tên */
+.project-members p {
+    color: #24485e !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.65 !important;
+
+    margin: 5px 0 !important;
+}
+
+/* Tên học sinh và giáo viên */
+.project-members p:first-of-type {
+    font-weight: 600 !important;
+}
+
+/* Hiển thị trên điện thoại */
+@media (max-width: 768px) {
+
+    .project-members {
+        gap: 14px !important;
+    }
+
+    .project-members > div {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        min-height: auto;
+        padding: 17px 18px !important;
+    }
+
+    .project-members strong {
+        font-size: 13px !important;
+    }
+
+    .project-members p {
+        font-size: 14px !important;
+    }
+}
+
+/* Tăng kích thước họ tên học sinh và giáo viên */
+.project-members p {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.7 !important;
+}
+
+/* Riêng trên điện thoại */
+@media (max-width: 768px) {
+    .project-members p {
+        font-size: 15px !important;
+    }
+}
+
+
+/* ===========================
+   BỐ CỤC 4 CẢM BIẾN: 2 THẺ MỖI HÀNG + AI RISK
+=========================== */
+.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.sensor-card {
+    min-width: 0;
+}
+
+.sensor-card .sensor-row {
+    min-width: 0;
+}
+
+.sensor-card .sensor-value {
+    flex: 0 0 105px;
+    width: 105px;
+}
+
+.sensor-card .sensor-value span {
+    font-size: clamp(25px, 2vw, 36px);
+}
+
+.sensor-card .sensor-gauge {
+    min-width: 0;
+}
+
+.do-card .gauge-scale span:nth-child(1) { left: 0%; }
+.do-card .gauge-scale span:nth-child(2) { left: 16.6667%; }
+.do-card .gauge-scale span:nth-child(3) { left: 33.3333%; }
+.do-card .gauge-scale span:nth-child(4) { left: 50%; }
+.do-card .gauge-scale span:nth-child(5) { left: 66.6667%; }
+.do-card .gauge-scale span:nth-child(6) { left: 83.3333%; }
+.do-card .gauge-scale span:nth-child(7) { left: 100%; }
+
+.do-card .gauge-safe {
+    /* Dải màu chuyển tiếp liên tục, tự nhiên như các cảm biến còn lại */
+    background: linear-gradient(to right,
+        #e53935 0%,
+        #fb8c00 22%,
+        #ffd54f 34%,
+        #a5d66a 42%,
+        #66bb6a 55%,
+        #43a047 100%);
+}
+
+/* Mốc chuẩn DO = 5 mg/l trên thang 0–12 */
+.do-standard {
+    left: 41.6667%;
+    transform: translateX(-50%);
+}
+
+.do-label {
+    position: relative;
+    height: 18px;
+}
+.do-label span {
+    position: absolute;
+    left: 41.6667%;
+    top: 2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+}
+
+.dissolved-oxygen {
+    color: #1686b5;
+}
+
+.risk-card {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.risk-card .sensor-row {
+    display: flex;
+    align-items: center;
+}
+
+.risk-card .sensor-value {
+    flex: 0 0 120px;
+    width: 120px;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sensor-card .sensor-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sensor-card .sensor-value {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .risk-card .sensor-row {
+        flex-direction: column;
+    }
+
+    .risk-card .sensor-value {
+        width: 100%;
+        flex-basis: auto;
+    }
+}
+
+
+/* FIX CHUẨN: AI RISK 0–100 — nhãn và vạch chuẩn cùng hệ tọa độ */
+.risk-card .gauge-scale span:nth-child(1) { left: 0% !important; }
+.risk-card .gauge-scale span:nth-child(2) { left: 50% !important; }
+.risk-card .gauge-scale span:nth-child(3) { left: 70% !important; }
+.risk-card .gauge-scale span:nth-child(4) { left: 85% !important; }
+.risk-card .gauge-scale span:nth-child(5) { left: 100% !important; }
+.risk-card .gauge-track .risk-standard {
+    left: 50% !important;
+    transform: translateX(-50%);
+}
