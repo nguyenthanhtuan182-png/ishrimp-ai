@@ -13,6 +13,46 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* Trang Giới thiệu: các nội dung được chia thành khối rõ ràng */
+      #aboutPage .about-hero{background:linear-gradient(120deg,#073b5b,#087eaa);color:#fff;border-radius:18px;padding:30px 34px;text-align:center;margin-bottom:20px;box-shadow:0 8px 22px rgba(5,70,105,.13)}
+      #aboutPage .about-hero h1{margin:0 0 8px;font-size:clamp(25px,3vw,36px);letter-spacing:.4px}
+      #aboutPage .about-hero p{margin:0;opacity:.96;font-size:15px;line-height:1.65}
+      #aboutPage .about-intro{font-size:15.5px;line-height:1.85;color:#29465a;background:#f4f9fd;border:1px solid #d8e8f2;border-left:5px solid #1688bd;border-radius:13px;padding:17px 20px;margin:14px 0}
+      #aboutPage .about-intro p{margin:0 0 9px}#aboutPage .about-intro p:last-child{margin-bottom:0}
+      #aboutPage .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:15px 0 22px}
+      #aboutPage .about-feature{background:linear-gradient(145deg,#fff,#f2f8fc);border:1px solid #d6e6f0;border-radius:14px;padding:19px;box-shadow:0 3px 11px rgba(24,75,105,.055);transition:transform .18s,box-shadow .18s}
+      #aboutPage .about-feature:hover{transform:translateY(-2px);box-shadow:0 7px 17px rgba(24,75,105,.10)}
+      #aboutPage .about-feature h3{margin:0 0 9px;color:#0878ad;font-size:17px;line-height:1.45}#aboutPage .about-feature p{margin:0;line-height:1.7;color:#40586a;font-size:14.5px}
+      #aboutPage .about-section-title{color:#0878ad;margin:25px 0 12px;padding:11px 15px;background:#eaf5fb;border:1px solid #d2e8f4;border-left:5px solid #087fc1;border-radius:10px;font-size:20px}
+      #aboutPage .about-goal{margin-top:18px;padding:19px 21px;background:linear-gradient(135deg,#edf9f1,#f7fcf8);border:1px solid #d2edda;border-left:5px solid #20a66a;border-radius:13px;line-height:1.75;color:#315b43}
+      #aboutPage .about-goal p{margin:7px 0 0}
+
+      /* Trang Bản đồ: khối quản lý và các nút thao tác */
+      #mapPage .farm-manager{margin:20px 0;padding:23px;background:linear-gradient(145deg,#f5faff,#edf7fc);border:1px solid #cfe4f1;border-radius:16px;box-shadow:0 4px 14px rgba(20,82,115,.055)}
+      #mapPage .farm-manager-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}#mapPage .farm-manager-head h3{margin:0;color:#125477}
+      #mapPage .farm-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+      #mapPage .farm-field label{display:block;font-weight:700;color:#34566c;margin-bottom:7px}
+      #mapPage .farm-field input{box-sizing:border-box;width:100%;min-height:46px;padding:11px 13px;border:1px solid #bfd4e1;border-radius:10px;background:#fff;font:inherit;color:#173d55;transition:border-color .15s,box-shadow .15s}
+      #mapPage .farm-field input:focus{outline:0;border-color:#1687bd;box-shadow:0 0 0 3px rgba(22,135,189,.14)}
+      #mapPage .farm-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+      #mapPage .farm-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 15px;border:1px solid transparent;border-radius:11px;color:#fff;font:inherit;font-size:14px;font-weight:750;letter-spacing:.1px;cursor:pointer;box-shadow:0 3px 8px rgba(20,55,75,.12);transition:transform .16s,box-shadow .16s,filter .16s}
+      #mapPage .farm-actions button:hover{filter:brightness(1.04);transform:translateY(-2px);box-shadow:0 6px 13px rgba(20,55,75,.16)}
+      #mapPage .farm-actions button:focus-visible{outline:3px solid #9bd8f4;outline-offset:2px}
+      #mapPage .farm-actions button:disabled{cursor:not-allowed;opacity:.42;filter:grayscale(.35);transform:none;box-shadow:none}
+      #mapPage #btnNewFarm{background:linear-gradient(135deg,#168653,#20a66a)}
+      #mapPage #btnSaveFarmLocation{background:linear-gradient(135deg,#0876b8,#159bd0)}
+      #mapPage #btnDeleteFarm{background:linear-gradient(135deg,#c92f43,#e34a5b)}
+      #mapPage #farmLocationMessage{padding:11px 14px;border-radius:9px;background:#fff;border:1px solid #d8e6ef;color:#496273;min-height:20px;margin:12px 0}
+      #mapPage .farm-list-heading{margin:21px 0 11px;color:#174b70;font-size:16px}
+      #mapPage #farmList{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+      #mapPage #farmList button{min-width:0;text-align:left;padding:15px 16px;border:1px solid #d5e4ee;border-radius:11px;background:#fff;cursor:pointer;color:#174b70;font:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+      #mapPage #farmList button:hover{border-color:#1687bd;box-shadow:0 3px 12px rgba(20,90,130,.09)}
+      #mapPage #farmList button.is-selected{border-color:#087fc1;background:#e8f5fd;box-shadow:0 0 0 1px #087fc1 inset}
+      #mapPage #farmList button strong{display:block;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#mapPage #farmList button small{display:block;margin-top:6px;color:#627889;font-size:13px}
+      #mapPage .map-plan-card{padding:22px 24px;margin-top:18px;border-radius:14px;line-height:1.75}#mapPage .map-plan-card h3{margin:0 0 12px}#mapPage .map-plan-card ul{padding-left:22px;margin:8px 0}#mapPage .map-plan-card li{margin:5px 0}
+      @media(max-width:760px){#mapPage .farm-form-grid{grid-template-columns:1fr}#mapPage .farm-actions{grid-template-columns:1fr}#mapPage .farm-manager{padding:16px}#aboutPage .about-hero{padding:24px 18px}#aboutPage .about-grid{grid-template-columns:1fr}}
+    </style>
 
 </head>
 
@@ -555,76 +595,26 @@
 <!-- ===================================== -->
 <!-- GIỚI THIỆU -->
 <!-- ===================================== -->
- <div id="aboutPage"
-     class="page">
-
+ <div id="aboutPage" class="page">
     <div class="card about">
-
-        <h1>
-
-            TÔM HÙM XANH AI
-
-        </h1>
-
-        <h3>
-
-            Hệ thống giám sát môi trường
-            nuôi tôm hùm thông minh
-
-        </h3>
-
-        <hr>
-
-        <p>
-
-            TÔM HÙM XANH AI là hệ thống
-            ứng dụng trí tuệ nhân tạo (AI)
-            kết hợp cảm biến môi trường
-            nhằm giám sát chất lượng nước
-            trong vùng nuôi tôm hùm.
-
-        </p>
-
-        <p>
-
-            Hệ thống tự động thu thập dữ liệu,
-            đánh giá rủi ro môi trường,
-            phân tích nguyên nhân,
-            dự báo xu hướng và đưa ra
-            khuyến nghị hỗ trợ người nuôi.
-
-        </p>
-
-        <h2>
-
-            Chức năng chính
-
-        </h2>
-
-        <ul>
-
-            <li>✔ Giám sát nhiệt độ nước</li>
-
-            <li>✔ Giám sát độ đục</li>
-
-            <li>✔ Giám sát độ mặn</li>
-
-            <li>✔ AI Risk Index</li>
-
-            <li>✔ AI phân tích nguyên nhân</li>
-
-            <li>✔ AI dự báo xu hướng</li>
-
-            <li>✔ AI khuyến nghị xử lý</li>
-
-            <li>✔ Biểu đồ theo dõi lịch sử</li>
-
-            <li>✔ Quản lý dữ liệu vùng nuôi</li>
-
-        </ul>
-
+      <section class="about-hero"><h1>iSHRIMP AI</h1><p>HỆ THỐNG GIÁM SÁT, CẢNH BÁO VÀ ĐIỀU KHIỂN NUÔI TÔM SÚ – TÔM THẺ THÔNG MINH</p></section>
+      <div class="about-intro">
+        <p><strong>iSHRIMP AI</strong> là mô hình ứng dụng Internet vạn vật (IoT) và trí tuệ nhân tạo (AI) trong nuôi tôm sú, tôm thẻ. Hệ thống hướng đến việc theo dõi các thông số môi trường, nhận diện nguy cơ bất thường và hỗ trợ người nuôi đưa ra quyết định kịp thời.</p>
+        <p>Dữ liệu từ cảm biến được bộ điều khiển ESP32 thu thập và xử lý. Chỉ số AI Risk giúp tổng hợp mức độ rủi ro môi trường; hệ thống có thể phát cảnh báo và điều khiển một số thiết bị theo cấu hình vận hành.</p>
+      </div>
+      <h2 class="about-section-title">Các chức năng chính</h2>
+      <div class="about-grid">
+        <article class="about-feature"><h3>🌡️ Giám sát môi trường</h3><p>Theo dõi nhiệt độ, độ đục, TDS và oxy hòa tan (DO) hoặc giá trị DO mô phỏng trong phần trình diễn.</p></article>
+        <article class="about-feature"><h3>🧠 Đánh giá AI Risk</h3><p>Tổng hợp dữ liệu, nhận diện dấu hiệu bất thường và phân loại mức độ rủi ro môi trường.</p></article>
+        <article class="about-feature"><h3>🔔 Cảnh báo sớm</h3><p>Thông báo khi thông số vượt ngưỡng thiết lập để người nuôi kịp thời kiểm tra và xử lý.</p></article>
+        <article class="about-feature"><h3>⚙️ Điều khiển thiết bị</h3><p>Hỗ trợ giám sát và điều khiển máy sục khí, máy bơm và hệ thống chiếu sáng theo chế độ được cấu hình.</p></article>
+        <article class="about-feature"><h3>📈 Theo dõi dữ liệu</h3><p>Hiển thị thông số và biểu đồ để quan sát diễn biến môi trường trong quá trình vận hành.</p></article>
+        <article class="about-feature"><h3>🗺️ Quản lý vùng nuôi</h3><p>Lưu vị trí các vùng nuôi trên bản đồ, lựa chọn từng vùng và từng bước mở rộng giám sát tập trung.</p></article>
+      </div>
+      <h2 class="about-section-title">Định hướng phát triển</h2>
+      <div class="about-intro"><p>Trong các giai đoạn tiếp theo, hệ thống được định hướng mở rộng theo mô hình nhiều vùng nuôi, nhiều ao hoặc trạm cảm biến. Mỗi điểm giám sát có thể được gán mã định danh riêng để dữ liệu được quản lý đúng vị trí, hỗ trợ theo dõi tập trung và so sánh tình trạng giữa các khu vực.</p><p>Các chức năng phân tích xu hướng, hỗ trợ nhận diện nguy cơ dịch bệnh và tối ưu năng lượng bằng nguồn điện mặt trời, điện gió là những hướng nghiên cứu phát triển tiếp theo.</p></div>
+      <div class="about-goal"><strong style="color:#168653">Mục tiêu của iSHRIMP AI</strong><p>Góp phần nâng cao khả năng giám sát môi trường, chủ động cảnh báo rủi ro và thúc đẩy ứng dụng công nghệ số trong nuôi tôm theo hướng thông minh, hiệu quả và bền vững.</p></div>
     </div>
-
 </div>
 
 <!-- ===================================== -->
@@ -640,7 +630,7 @@
             margin-bottom:20px;
         ">
 
-            🗺️ Bản đồ vùng nuôi Tôm Hùm Xanh AI
+            🗺️ Bản đồ quản lý vùng nuôi iSHRIMP AI
 
             <br>
 
@@ -650,127 +640,83 @@
                 font-weight:normal;
             ">
 
-                Dự án của Nguyễn Thanh Tuấn - Sông Cầu
+                Quản lý vị trí và theo dõi tình trạng các vùng nuôi tôm sú, tôm thẻ
 
             </span>
 
         </h2>
 
-        <iframe
-            src="https://maps.google.com/maps?q=Vinh%20Xuan%20Dai%20Phu%20Yen&t=&z=12&ie=UTF8&iwloc=&output=embed"
-            width="100%"
-            height="500"
-            style="
-                border:0;
-                border-radius:12px;
-                box-shadow:0 3px 10px rgba(0,0,0,0.15);
-            "
-            loading="lazy"
-            allowfullscreen>
-        </iframe>
-
-        <div style="
-            margin-top:20px;
+        <!-- QUẢN LÝ VÙNG NUÔI -->
+        <section id="farmLocationForm" class="farm-manager">
+          <div class="farm-manager-head"><h3>📍 Thông tin và quản lý vùng nuôi</h3><span style="color:#607d8d;font-size:13px">Chọn một vùng để xem hoặc cập nhật vị trí</span></div>
+          <div class="farm-form-grid">
+            <div class="farm-field"><label for="farmName">Tên vùng nuôi</label><input id="farmName" type="text" placeholder="Ví dụ: Vùng nuôi Phú Mỹ" autocomplete="off"></div>
+            <div class="farm-field"><label for="farmLat">Vĩ độ (Latitude)</label><input id="farmLat" type="number" step="any" placeholder="Ví dụ: 13.455"></div>
+            <div class="farm-field"><label for="farmLng">Kinh độ (Longitude)</label><input id="farmLng" type="number" step="any" placeholder="Ví dụ: 109.235"></div>
+          </div>
+          <div class="farm-actions"><button id="btnNewFarm" type="button">＋ Thêm vùng nuôi mới</button><button id="btnSaveFarmLocation" type="button">Lưu thay đổi vùng nuôi</button><button id="btnDeleteFarm" type="button" disabled>🗑 Xóa vùng nuôi</button></div>
+          <p id="farmLocationMessage" role="status" aria-live="polite">Chọn vùng nuôi trong danh sách hoặc thêm vùng nuôi mới.</p>
+          <h4 class="farm-list-heading">▦ Danh sách vùng nuôi đã lưu</h4>
+          <div id="farmList"><p style="color:#667;margin:0">Đang tải danh sách vùng nuôi...</p></div>
+        </section>
+        <!-- THÔNG SỐ MÔI TRƯỜNG HIỆN TẠI - PHẦN BỔ SUNG RIÊNG -->
+        <div id="farmMapSensorPanel" style="
+            margin:20px 0;
             padding:18px;
-            background:#f5faff;
-            border-left:6px solid #0077cc;
-            border-radius:10px;
-            line-height:2;
-        ">
-
-            <h3 style="
-                color:#0077cc;
-                margin-bottom:10px;
-            ">
-
-                📍 Kế hoạch phát triển hệ thống
-
-            </h3>
-
-            <p style="
-                font-size:16px;
-                line-height:1.8;
-            ">
-
-                🔵 Giai đoạn hiện tại:
-                Hiển thị khu vực nuôi tôm hùm trên Google Maps.
-
-                <br><br>
-
-                🔵 Giai đoạn tiếp theo:
-                Các lồng nuôi sẽ được tích hợp ESP32 và các cảm biến môi trường nước.
-
-                <br><br>
-
-                🔵 Bản đồ sẽ hiển thị:
-
-                Nhiệt độ nước,
-                độ đục,
-                độ mặn hoặc chất lượng nước TDS,
-                chỉ số AI Risk Index.
-
-                <br><br>
-
-                🟢 AI sẽ tự động:
-
-                <br>
-
-                • Phân tích nguyên nhân rủi ro cho từng khu vực lồng nuôi.
-
-                <br>
-
-                • Dự báo xu hướng môi trường khu vực lồng nuôi.
-
-                <br>
-
-                • Đề xuất biện pháp xử lý hiệu quả.
-
-                <br>
-
-                • Cảnh báo sớm nguy cơ dịch bệnh.
-
-                <br>
-
-                • Điều khiển quạt tạo dòng nước.
-
-                <br>
-
-                • Điều khiển nâng hạ lồng nuôi.
-
-            </p>
-
-        </div>
-
-        <div style="
-            margin-top:20px;
-            background:#eef8ee;
-            border-left:6px solid #2ecc71;
-            padding:18px;
+            background:#f8fcff;
+            border:1px solid #d8eaf7;
             border-radius:10px;
         ">
+            <h3 style="color:#0077cc;margin:0 0 14px;">📊 Thông số môi trường hiện tại</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+                <div><small>Nhiệt độ</small><div id="farmMapTemperature" style="font-size:20px;font-weight:bold;">0 độ C</div></div>
+                <div><small>Độ đục</small><div id="farmMapTurbidity" style="font-size:20px;font-weight:bold;">0 NTU</div></div>
+                <div><small>TDS</small><div id="farmMapTds" style="font-size:20px;font-weight:bold;">0 ppm</div></div>
+                <div><small>Oxy hòa tan (DO)</small><div id="farmMapDo" style="font-size:20px;font-weight:bold;">0 mg/l</div></div>
+                <div><small>AI Risk</small><div id="farmMapRisk" style="font-size:20px;font-weight:bold;">0/100</div></div>
+            </div>
+        </div>
+        <!-- HẾT THÔNG SỐ MÔI TRƯỜNG -->
 
-            <h3 style="color:#27ae60;">
-
-                🔵 Tầm nhìn Tôm Hùm Xanh AI
-
-            </h3>
-
-            <p style="
-                font-size:16px;
-                line-height:1.8;
-                margin-top:10px;
+        <div id="farmMapContainer" style="position:relative;width:100%;">
+            <div id="farmMapLocationLabel" style="
+                position:absolute;
+                z-index:2;
+                top:14px;
+                left:14px;
+                max-width:calc(100% - 60px);
+                padding:10px 14px;
+                background:rgba(255,255,255,0.96);
+                color:#174b70;
+                border:1px solid #b9d9ee;
+                border-radius:8px;
+                box-shadow:0 2px 8px rgba(0,0,0,0.18);
+                font-weight:700;
+                line-height:1.5;
+                pointer-events:none;
             ">
-
-                Trong tương lai, mỗi lồng nuôi sẽ được gắn mã định danh
-                và hiển thị trực tiếp trên bản đồ.
-
-                Người nuôi có thể theo dõi trạng thái từng lồng nuôi theo thời gian thực,
-                nhận cảnh báo AI ngay trên điện thoại hoặc máy tính.
-
-            </p>
-
+                📍 Chưa có tên vùng nuôi được lưu
+            </div>
+            <iframe
+                id="farmMapFrame"
+                src="https://maps.google.com/maps?q=Vinh%20Xuan%20Dai%20Phu%20Yen&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="500"
+                style="
+                    border:0;
+                    border-radius:12px;
+                    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+                "
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
         </div>
 
+        <section class="map-plan-card" style="background:#f2f8fd;border-left:5px solid #087fc1">
+          <h3 style="color:#0878ad">📌 Lộ trình phát triển hệ thống</h3>
+          <ul><li><strong>Hiện tại:</strong> Quản lý danh sách vùng nuôi, lưu tọa độ và hiển thị vị trí trên Google Maps.</li><li><strong>Bước tiếp theo:</strong> Tích hợp các trạm ESP32 và cảm biến tại từng ao hoặc khu vực nuôi.</li><li><strong>Khi mở rộng:</strong> Gắn mã định danh cho từng vùng nuôi/trạm cảm biến để liên kết dữ liệu đúng vị trí.</li></ul>
+          <p>Bản đồ sẽ hiển thị trạng thái kết nối, nhiệt độ, độ đục, TDS, oxy hòa tan và chỉ số AI Risk khi vùng nuôi đã được tích hợp thiết bị gửi dữ liệu.</p>
+        </section>
     </div>
 
 </div>
