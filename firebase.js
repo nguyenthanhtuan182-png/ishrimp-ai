@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig = {
@@ -84,5 +84,66 @@ window.langNgheLenhThietBi = function (callback) {
         callback(snapshot.val() || null);
     }, (error) => {
         console.error("Không đọc được trạng thái điều khiển:", error);
+    });
+};
+
+
+// ===============================
+// QUẢN LÝ NHIỀU VÙNG NUÔI - NHÁNH FIREBASE RIÊNG
+// Không thay đổi telemetry TomHumAI hoặc lệnh TomHumAI/control.
+// Dữ liệu mới: TomHumAI/farmMap/locations/{id}
+// Vị trí đơn cũ: TomHumAI/farmMap/location (được giữ và hiển thị dạng legacy).
+// ===============================
+window.luuVungNuoi = async function (id, locationData) {
+    try {
+        await webAuthReady;
+        const farmId = id || `farm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const farmData = {
+            name: String(locationData.name).trim(),
+            latitude: Number(locationData.latitude),
+            longitude: Number(locationData.longitude),
+            updatedAt: Date.now()
+        };
+        if (farmId === "legacy") {
+            // Chuyển vùng nuôi đơn hiện có sang danh sách mà không làm mất dữ liệu.
+            await update(ref(db, "TomHumAI/farmMap"), {
+                "locations/legacy": farmData,
+                location: null
+            });
+        } else {
+            await update(ref(db, `TomHumAI/farmMap/locations/${farmId}`), farmData);
+        }
+        return farmId;
+    } catch (error) {
+        console.error("Không lưu được vùng nuôi:", error);
+        throw error;
+    }
+};
+
+window.xoaVungNuoi = async function (id) {
+    try {
+        await webAuthReady;
+        if (id === "legacy") {
+            await remove(ref(db, "TomHumAI/farmMap/location"));
+        } else {
+            await remove(ref(db, `TomHumAI/farmMap/locations/${id}`));
+        }
+        return true;
+    } catch (error) {
+        console.error("Không xóa được vùng nuôi:", error);
+        throw error;
+    }
+};
+
+window.langNgheDanhSachVungNuoi = function (callback) {
+    onValue(ref(db, "TomHumAI/farmMap"), (snapshot) => {
+        const data = snapshot.val() || {};
+        const farms = { ...(data.locations || {}) };
+        // Giữ tương thích với vùng Phú Mỹ đã lưu ở phiên bản bản đồ trước.
+        if (data.location && !farms.legacy) farms.legacy = data.location;
+        callback(farms);
+    }, (error) => {
+        console.error("Không đọc được danh sách vùng nuôi:", error);
+        callback({});
     });
 };

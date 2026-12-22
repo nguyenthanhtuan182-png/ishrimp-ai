@@ -171,6 +171,11 @@ risk = Number.isFinite(Number(window.risk)) ? Number(window.risk) : 0;
     updatePointer("doPointer", doOxy, 0, 12);
     updatePointer("riskPointer", risk, 0, 100);
 
+    // Cập nhật bảng thông số riêng của trang Bản đồ (nếu đang có trên trang).
+    if (typeof window.capNhatThongSoBanDo === "function") {
+        window.capNhatThongSoBanDo();
+    }
+
 }
 // ===============================
 // PHÂN TÍCH MÔI TRƯỜNG
@@ -537,3 +542,198 @@ window.addEventListener("load", () => {
         });
     }, 250);
 });
+
+
+// ===============================
+// QUẢN LÝ NHIỀU VÙNG NUÔI - CHỨC NĂNG ĐỘC LẬP
+// ===============================
+(function khoiTaoBanDoVungNuoi() {
+    const get = (id) => document.getElementById(id);
+    let farms = {};
+    let selectedFarmId = null;
+    let isCreatingNew = false;
+
+    window.capNhatThongSoBanDo = function () {
+        // Luồng cảm biến hiện tại chỉ gắn với vùng legacy (vùng đã dùng trước khi mở rộng nhiều vùng).
+        // Các vùng mới chưa có trạm ESP32 riêng phải hiển thị rõ trạng thái chưa có dữ liệu.
+        const hasLinkedSensor = selectedFarmId === "legacy";
+        const values = hasLinkedSensor ? [
+            ["farmMapTemperature", `${Number(window.nhietDo || 0).toFixed(1)} độ C`],
+            ["farmMapTurbidity", `${Number(window.turbidity || 0).toFixed(0)} NTU`],
+            ["farmMapTds", `${Number(window.tds || 0).toFixed(0)} ppm`],
+            ["farmMapDo", `${Number(window.doSimulated || 0).toFixed(2)} mg/l`],
+            ["farmMapRisk", `${Number(window.risk || 0).toFixed(0)}/100`]
+        ] : [
+            ["farmMapTemperature", "Chưa có dữ liệu"],
+            ["farmMapTurbidity", "Chưa có dữ liệu"],
+            ["farmMapTds", "Chưa có dữ liệu"],
+            ["farmMapDo", "Chưa có dữ liệu"],
+            ["farmMapRisk", "Chưa có dữ liệu"]
+        ];
+        values.forEach(([id, value]) => {
+            const element = get(id);
+            if (element) element.textContent = value;
+        });
+    };
+
+    function showFarmOnMap(farm) {
+        if (!farm) return;
+        const lat = Number(farm.latitude);
+        const lng = Number(farm.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+        const mapFrame = get("farmMapFrame");
+        const mapLabel = get("farmMapLocationLabel");
+        if (mapFrame) mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}&z=16&output=embed`;
+        if (mapLabel) mapLabel.textContent = `📍 Vùng nuôi: ${farm.name || "Chưa đặt tên"} | Tọa độ: ${lat}, ${lng}`;
+    }
+
+    function fillForm(id) {
+        const farm = farms[id];
+        if (!farm) return;
+        selectedFarmId = id;
+        isCreatingNew = false;
+        get("farmName").value = farm.name || "";
+        get("farmLat").value = farm.latitude ?? "";
+        get("farmLng").value = farm.longitude ?? "";
+        get("btnSaveFarmLocation").textContent = "Lưu thay đổi vùng nuôi";
+        const deleteButton = get("btnDeleteFarm");
+        deleteButton.disabled = false;
+        deleteButton.style.opacity = "1";
+        showFarmOnMap(farm);
+        renderFarmList();
+        window.capNhatThongSoBanDo();
+        get("farmLocationMessage").textContent = `Đang chọn: ${farm.name || "Vùng nuôi"}.`;
+    }
+
+    function renderFarmList() {
+        const list = get("farmList");
+        if (!list) return;
+        list.replaceChildren();
+        const entries = Object.entries(farms).filter(([, farm]) => farm && Number.isFinite(Number(farm.latitude)) && Number.isFinite(Number(farm.longitude)));
+        if (!entries.length) {
+            const empty = document.createElement("p");
+            empty.textContent = "Chưa có vùng nuôi. Hãy nhấn Thêm vùng nuôi mới.";
+            empty.style.color = "#666";
+            list.appendChild(empty);
+            return;
+        }
+        entries.sort((a, b) => String(a[1].name || "").localeCompare(String(b[1].name || ""), "vi"));
+        entries.forEach(([id, farm]) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = id === selectedFarmId ? "farm-list-item is-selected" : "farm-list-item";
+            card.setAttribute("aria-pressed", id === selectedFarmId ? "true" : "false");
+            const name = document.createElement("strong");
+            name.textContent = farm.name || "Vùng nuôi chưa đặt tên";
+            const coords = document.createElement("small");
+            coords.style.cssText = "display:block;margin-top:5px;color:#555;";
+            coords.textContent = `${farm.latitude}, ${farm.longitude}`;
+            card.append(name, coords);
+            card.addEventListener("click", () => fillForm(id));
+            list.appendChild(card);
+        });
+    }
+
+    function startNewFarm() {
+        selectedFarmId = null;
+        isCreatingNew = true;
+        get("farmName").value = "";
+        get("farmLat").value = "";
+        get("farmLng").value = "";
+        get("btnSaveFarmLocation").textContent = "Lưu vùng nuôi mới";
+        get("btnDeleteFarm").disabled = true;
+        get("btnDeleteFarm").style.opacity = ".55";
+        window.capNhatThongSoBanDo();
+        get("farmLocationMessage").textContent = "Nhập thông tin vùng nuôi mới rồi nhấn Lưu vùng nuôi mới.";
+        renderFarmList();
+        get("farmName").focus();
+    }
+
+    async function saveFarm() {
+        const name = (get("farmName").value || "").trim();
+        const latitudeText = get("farmLat").value;
+        const longitudeText = get("farmLng").value;
+        const latitude = Number(latitudeText);
+        const longitude = Number(longitudeText);
+        const message = get("farmLocationMessage");
+        if (!name) { message.textContent = "Vui lòng nhập tên vùng nuôi."; get("farmName").focus(); return; }
+        if (latitudeText === "" || !Number.isFinite(latitude) || latitude < -90 || latitude > 90) { message.textContent = "Vĩ độ phải nằm trong khoảng từ -90 đến 90."; get("farmLat").focus(); return; }
+        if (longitudeText === "" || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) { message.textContent = "Kinh độ phải nằm trong khoảng từ -180 đến 180."; get("farmLng").focus(); return; }
+        if (typeof window.luuVungNuoi !== "function") { message.textContent = "Firebase chưa sẵn sàng. Vui lòng thử lại."; return; }
+
+        const button = get("btnSaveFarmLocation");
+        const oldText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Đang lưu...";
+        message.textContent = "Đang lưu vùng nuôi...";
+        try {
+            const savedId = await window.luuVungNuoi(isCreatingNew ? null : selectedFarmId, { name, latitude, longitude });
+            selectedFarmId = savedId;
+            isCreatingNew = false;
+            farms[savedId] = { name, latitude, longitude, updatedAt: Date.now() };
+            fillForm(savedId);
+            message.textContent = "Đã lưu vùng nuôi thành công.";
+        } catch (error) {
+            console.error(error);
+            message.textContent = "Lưu thất bại. Hãy kiểm tra kết nối và quyền Firebase.";
+        } finally {
+            button.disabled = false;
+            button.textContent = isCreatingNew ? oldText : "Lưu thay đổi vùng nuôi";
+        }
+    }
+
+    async function deleteSelectedFarm() {
+        if (!selectedFarmId || !farms[selectedFarmId]) return;
+        const farmName = farms[selectedFarmId].name || "vùng nuôi này";
+        if (!window.confirm(`Bạn có chắc muốn xóa ${farmName}? Thao tác này không thể hoàn tác.`)) return;
+        try {
+            await window.xoaVungNuoi(selectedFarmId);
+            delete farms[selectedFarmId];
+            selectedFarmId = null;
+            startNewFarm();
+            get("farmLocationMessage").textContent = `Đã xóa ${farmName}.`;
+            const remaining = Object.entries(farms);
+            if (remaining.length) fillForm(remaining[0][0]);
+            else {
+                get("farmMapLocationLabel").textContent = "📍 Chưa có vùng nuôi được lưu";
+                get("farmMapFrame").src = "https://maps.google.com/maps?q=Song%20Cau%20Dak%20Lak%20Vietnam&z=12&output=embed";
+            }
+        } catch (error) {
+            console.error(error);
+            get("farmLocationMessage").textContent = "Xóa vùng nuôi thất bại. Hãy kiểm tra kết nối Firebase.";
+        }
+    }
+
+    function initialize() {
+        const saveButton = get("btnSaveFarmLocation");
+        if (!saveButton || saveButton.dataset.multiFarmInit === "true") return;
+        saveButton.dataset.multiFarmInit = "true";
+        saveButton.addEventListener("click", saveFarm);
+        get("btnNewFarm")?.addEventListener("click", startNewFarm);
+        get("btnDeleteFarm")?.addEventListener("click", deleteSelectedFarm);
+
+        if (typeof window.langNgheDanhSachVungNuoi === "function") {
+            window.langNgheDanhSachVungNuoi((data) => {
+                farms = data || {};
+                renderFarmList();
+                if (selectedFarmId && farms[selectedFarmId]) fillForm(selectedFarmId);
+                else {
+                    const first = Object.keys(farms)[0];
+                    if (first) fillForm(first);
+                    else startNewFarm();
+                }
+            });
+        }
+        window.capNhatThongSoBanDo();
+    }
+
+    window.addEventListener("load", () => {
+        initialize();
+        const waitForFirebase = setInterval(() => {
+            if (typeof window.luuVungNuoi === "function" && typeof window.langNgheDanhSachVungNuoi === "function") {
+                clearInterval(waitForFirebase);
+                initialize();
+            }
+        }, 250);
+    });
+})();
