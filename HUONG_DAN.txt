@@ -1,0 +1,28 @@
+iSHRIMP AI – SITE DỮ LIỆU (BẢN SẮP XẾP LẠI)
+
+BỐ CỤC MỚI
+- Menu Dữ liệu mở một không gian riêng.
+- Phần 01: Lịch sử cảm biến.
+- Phần 02: Trợ lý dinh dưỡng và kế hoạch cho ăn.
+- Có thanh liên kết nhanh để chuyển đến đúng phần.
+- Khung dự báo thời tiết vẫn ở Trang chủ, không bị di chuyển hoặc thay đổi.
+
+CÁC FILE TRONG GÓI
+- index.html: giao diện đã bố trí lại.
+- style.css: stylesheet giao diện hiện tại.
+- script.js, firebase.js: giữ nguyên logic ứng dụng.
+- weather-advisory.js: phân hệ thời tiết độc lập.
+- feeding-advisor.js: phân hệ tư vấn dinh dưỡng độc lập.
+
+CÀI ĐẶT
+1. Sao lưu thư mục website hiện tại.
+2. Giải nén toàn bộ gói vào một thư mục thử nghiệm.
+3. Chạy bằng Live Server và kiểm tra menu Trang chủ / Giới thiệu / Bản đồ vùng nuôi / Dữ liệu.
+4. Trong Dữ liệu, kiểm tra bảng lịch sử và biểu mẫu dinh dưỡng.
+5. Chỉ sau khi kiểm tra ổn định mới chép các file lên GitHub.
+
+PHẠM VI BẢO TOÀN
+- Không chỉnh sửa script.js và firebase.js trong gói này.
+- Không thay đổi Firebase schema/path, firmware ESP32, AI Risk, relay/servo/LED.
+- Module cho ăn chỉ hiển thị và tính toán tham khảo, không gửi lệnh điều khiển.
+- Thời tiết vẫn là phân hệ riêng trên Trang chủ.

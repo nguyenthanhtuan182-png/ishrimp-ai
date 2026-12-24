@@ -52,7 +52,96 @@
       #mapPage #farmList button strong{display:block;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#mapPage #farmList button small{display:block;margin-top:6px;color:#627889;font-size:13px}
       #mapPage .map-plan-card{padding:22px 24px;margin-top:18px;border-radius:14px;line-height:1.75}#mapPage .map-plan-card h3{margin:0 0 12px}#mapPage .map-plan-card ul{padding-left:22px;margin:8px 0}#mapPage .map-plan-card li{margin:5px 0}
       @media(max-width:760px){#mapPage .farm-form-grid{grid-template-columns:1fr}#mapPage .farm-actions{grid-template-columns:1fr}#mapPage .farm-manager{padding:16px}#aboutPage .about-hero{padding:24px 18px}#aboutPage .about-grid{grid-template-columns:1fr}}
-    </style>
+    
+      /* PHAN HE THOI TIET DOC LAP - chi hien thi thong tin tham khao */
+      #weatherAdvisory{margin:26px 0;padding:0;border:1px solid #cfe3ef;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(12,75,105,.07)}
+      #weatherAdvisory .wa-head{padding:21px 24px;background:linear-gradient(120deg,#073b5b,#087eaa);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+      #weatherAdvisory .wa-head h2{margin:0 0 6px;font-size:clamp(19px,2.5vw,26px)}#weatherAdvisory .wa-head p{margin:0;font-size:13px;line-height:1.6;opacity:.94}
+      #weatherAdvisory .wa-refresh{background:#fff;color:#075477;border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}
+      #weatherAdvisory .wa-body{padding:20px}#weatherAdvisory .wa-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#617887;font-size:13px;margin-bottom:13px}
+      #weatherAdvisory .wa-message{padding:13px 15px;border-radius:10px;background:#f3f8fb;border:1px solid #dbe9f0;color:#466171;line-height:1.65}
+      #weatherAdvisory .wa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+      #weatherAdvisory .wa-metric{background:#f4f9fc;border:1px solid #dceaf2;border-radius:11px;padding:13px;min-width:0}
+      #weatherAdvisory .wa-metric small{display:block;color:#607989;font-size:12px;margin-bottom:6px}.wa-metric strong{display:block;color:#075477;font-size:21px}
+      #weatherAdvisory .wa-title{margin:21px 0 11px;color:#075477;font-size:18px}
+      #weatherAdvisory .wa-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+      #weatherAdvisory .wa-day{padding:14px;border:1px solid #dce8ef;border-radius:11px;line-height:1.7;color:#4c6575;font-size:13px}.wa-day b{display:block;color:#075477;font-size:15px;margin-bottom:5px}
+      #weatherAdvisory .wa-advice{padding:15px 17px;border:1px solid #d6e8f1;background:#f7fbfe;border-radius:12px;line-height:1.75;color:#365367}
+      #weatherAdvisory .wa-advice li{margin:6px 0}#weatherAdvisory .wa-disclaimer{margin-top:14px;padding:11px 13px;background:#f5f7f8;border-radius:9px;color:#667985;font-size:12px;line-height:1.65}
+      @media(max-width:760px){#weatherAdvisory .wa-body{padding:14px}#weatherAdvisory .wa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#weatherAdvisory .wa-days{grid-template-columns:1fr}}
+
+    
+/* iSHRIMP AI - Add-on tư vấn dinh dưỡng, độc lập */
+#feedAdvisor{margin:26px 0;padding:0;border:1px solid #cfe3ef;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(12,75,105,.07)}
+#feedAdvisor .fa-head{padding:21px 24px;background:linear-gradient(120deg,#174b3a,#16815e);color:#fff}
+#feedAdvisor .fa-head h2{margin:0 0 6px;font-size:clamp(19px,2.5vw,26px)}
+#feedAdvisor .fa-head p{margin:0;font-size:13px;line-height:1.6;opacity:.94}
+#feedAdvisor .fa-body{padding:20px}
+#feedAdvisor .fa-section-title{margin:17px 0 10px;color:#176247;font-size:16px}
+#feedAdvisor .fa-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#feedAdvisor .fa-field{min-width:0}
+#feedAdvisor .fa-field label{display:block;font-size:13px;font-weight:700;color:#385b50;margin-bottom:6px}
+#feedAdvisor .fa-field input,#feedAdvisor .fa-field select{box-sizing:border-box;width:100%;min-height:43px;padding:9px 11px;border:1px solid #cbded5;border-radius:9px;background:#fff;color:#24483b;font:inherit}
+#feedAdvisor .fa-field input:focus,#feedAdvisor .fa-field select:focus{outline:0;border-color:#22966b;box-shadow:0 0 0 3px rgba(34,150,107,.12)}
+#feedAdvisor .fa-help{font-size:11px;color:#73877e;line-height:1.5;margin-top:4px}
+#feedAdvisor .fa-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#feedAdvisor .fa-actions button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer}
+#feedAdvisor #faCalculate{background:#16815e;color:#fff}
+#feedAdvisor #faReset{background:#edf4f0;color:#315b49}
+#feedAdvisor .fa-result{margin-top:20px;border:1px solid #d4e8dc;border-radius:13px;background:#f7fcf8;padding:17px}
+#feedAdvisor .fa-result[hidden]{display:none}
+#feedAdvisor .fa-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#feedAdvisor .fa-kpi{background:#fff;border:1px solid #deebe2;border-radius:10px;padding:13px}
+#feedAdvisor .fa-kpi small{display:block;color:#718278;font-size:12px;margin-bottom:5px}
+#feedAdvisor .fa-kpi strong{display:block;color:#176247;font-size:clamp(18px,2.3vw,24px)}
+#feedAdvisor .fa-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#feedAdvisor .fa-panel{border:1px solid #deebe2;border-radius:10px;padding:13px;background:#fff;color:#425d50;line-height:1.65;font-size:13px}
+#feedAdvisor .fa-panel h4{margin:0 0 7px;color:#176247;font-size:15px}
+#feedAdvisor .fa-panel ul{padding-left:19px;margin:0}
+#feedAdvisor .fa-panel li{margin:5px 0}
+#feedAdvisor .fa-status{margin-top:12px;padding:11px 13px;border-radius:9px;background:#f0f5f2;color:#536b5e;font-size:12px;line-height:1.6}
+#feedAdvisor .fa-status.warn{background:#fff5df;color:#805c19}
+#feedAdvisor .fa-status.danger{background:#ffeded;color:#9c3030}
+#feedAdvisor .fa-schedule{width:100%;border-collapse:collapse;font-size:13px}
+#feedAdvisor .fa-schedule th,#feedAdvisor .fa-schedule td{padding:8px;border-bottom:1px solid #e5eee8;text-align:left}
+#feedAdvisor .fa-schedule th{color:#176247;background:#f5faf6}
+@media(max-width:760px){#feedAdvisor .fa-body{padding:14px}#feedAdvisor .fa-form-grid{grid-template-columns:1fr 1fr}#feedAdvisor .fa-result-grid{grid-template-columns:1fr}#feedAdvisor .fa-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){#feedAdvisor .fa-form-grid{grid-template-columns:1fr}#feedAdvisor .fa-kpis{grid-template-columns:1fr}}
+
+
+/* Workspace "Dữ liệu": bố cục theo từng nhiệm vụ, ưu tiên thao tác */
+#dataPage{max-width:1200px;margin:0 auto}
+#dataPage .data-hero{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 28px;margin:18px 0 15px;border-radius:17px;background:linear-gradient(120deg,#073b5b,#087eaa);color:#fff;box-shadow:0 7px 20px rgba(5,70,105,.12)}
+#dataPage .data-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;opacity:.82;margin-bottom:7px}
+#dataPage .data-hero h1{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}
+#dataPage .data-hero p{margin:0;max-width:650px;line-height:1.65;font-size:14px;opacity:.94}
+#dataPage .data-hero-note{max-width:230px;min-width:190px;padding:13px 15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);border-radius:12px;line-height:1.5}
+#dataPage .data-hero-note strong,#dataPage .data-hero-note span{display:block}
+#dataPage .data-hero-note strong{font-size:13px;margin-bottom:4px}
+#dataPage .data-hero-note span{font-size:12px;opacity:.9}
+#dataPage .data-history-card{padding:21px 22px;margin-bottom:22px}
+#dataPage .data-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#dataPage .data-section-heading h2{margin:4px 0;color:#075477;font-size:21px}
+#dataPage .data-section-heading p{margin:0;color:#6a7f8d;font-size:13px}
+#dataPage .data-step{display:inline-block;color:#126b4d;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;font-weight:800;letter-spacing:0;line-height:1.5;text-transform:none; -webkit-font-smoothing:antialiased}
+#dataPage .data-table-wrap{width:100%;overflow-x:auto}
+#dataPage .data-table-wrap table{min-width:680px;width:100%}
+#dataPage .data-module-intro{padding:4px 2px 12px}
+#dataPage .data-module-intro h2{margin:5px 0 6px;color:#176247;font-size:21px}
+#dataPage .data-module-intro p{margin:0;color:#62766c;font-size:13px;line-height:1.6}
+#dataPage #feedAdvisor{margin:0 0 16px}
+#dataPage #feedAdvisor .fa-head{background:linear-gradient(120deg,#174b3a,#16815e)}
+#dataPage .data-footer-note{margin:14px 0 28px;padding:12px 15px;border-left:4px solid #d5a33c;border-radius:8px;background:#fff9eb;color:#765d2b;font-size:12px;line-height:1.65}
+@media(max-width:700px){
+ #dataPage .data-hero{display:block;padding:20px 18px}
+ #dataPage .data-hero-note{max-width:none;margin-top:14px}
+ #dataPage .data-history-card{padding:15px}
+ #dataPage .data-section-heading h2,#dataPage .data-module-intro h2{font-size:18px}
+}
+
+
+#dataPage .data-step{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;font-size:18px!important;font-weight:800!important;letter-spacing:0!important;line-height:1.5!important;text-transform:none!important;color:#126b4d!important}
+</style>
 
 </head>
 
@@ -590,6 +679,26 @@
 
     </div>
 
+
+<!-- PHAN HE THOI TIET DOC LAP: chi cung cap du lieu tham khao -->
+<section id="weatherAdvisory" aria-labelledby="waHeading">
+ <div class="wa-head"><div><h2 id="waHeading">🌦️ DỰ BÁO THỜI TIẾT & TƯ VẤN NUÔI TÔM</h2><p>Thông tin khí tượng và khuyến nghị tham khảo riêng biệt, không tham gia điều khiển hệ thống.</p></div><button id="waRefresh" class="wa-refresh" type="button">↻ Cập nhật</button></div>
+ <div class="wa-body"><div class="wa-meta"><span id="waFarm">📍 Chọn vùng nuôi ở mục Bản đồ vùng nuôi</span><span id="waUpdated">Chưa cập nhật</span></div>
+ <div id="waStatus" class="wa-message">Chọn vùng nuôi có tọa độ trong mục Bản đồ vùng nuôi, sau đó quay lại trang chủ và nhấn Cập nhật.</div>
+ <div id="waContent" hidden>
+  <div class="wa-grid">
+   <div class="wa-metric"><small>Nhiệt độ không khí</small><strong id="waTemp">--</strong></div><div class="wa-metric"><small>Độ ẩm</small><strong id="waHumidity">--</strong></div><div class="wa-metric"><small>Mưa hiện tại</small><strong id="waRain">--</strong></div><div class="wa-metric"><small>Tốc độ gió</small><strong id="waWind">--</strong></div>
+   <div class="wa-metric"><small>Mưa dự kiến 24 giờ</small><strong id="waRain24">--</strong></div><div class="wa-metric"><small>Xác suất mưa cao nhất</small><strong id="waRainProb">--</strong></div><div class="wa-metric"><small>Gió giật</small><strong id="waGust">--</strong></div><div class="wa-metric"><small>Áp suất</small><strong id="waPressure">--</strong></div>
+  </div>
+  <h3 class="wa-title">Dự báo 3 ngày tới</h3><div id="waDays" class="wa-days"></div>
+  <h3 class="wa-title">Gợi ý theo điều kiện thời tiết</h3><div class="wa-advice"><ul id="waAdvice"></ul></div>
+  <div class="wa-disclaimer">Đây là thông tin tham khảo từ dự báo khí tượng, không phải phép đo trực tiếp chất lượng nước ao. Nhiệt độ hiển thị là nhiệt độ không khí. Người nuôi cần kiểm tra thực tế và đối chiếu cảm biến trước khi quyết định chăm sóc.</div>
+ </div></div></section>
+
+
+
+
+
 </div>
 
 <!-- ===================================== -->
@@ -715,7 +824,7 @@
         <section class="map-plan-card" style="background:#f2f8fd;border-left:5px solid #087fc1">
           <h3 style="color:#0878ad">📌 Lộ trình phát triển hệ thống</h3>
           <ul><li><strong>Hiện tại:</strong> Quản lý danh sách vùng nuôi, lưu tọa độ và hiển thị vị trí trên Google Maps.</li><li><strong>Bước tiếp theo:</strong> Tích hợp các trạm ESP32 và cảm biến tại từng ao hoặc khu vực nuôi.</li><li><strong>Khi mở rộng:</strong> Gắn mã định danh cho từng vùng nuôi/trạm cảm biến để liên kết dữ liệu đúng vị trí.</li></ul>
-          <p>Bản đồ sẽ hiển thị trạng thái kết nối, nhiệt độ, độ đục, TDS, oxy hòa tan và chỉ số AI Risk khi vùng nuôi đã được tích hợp thiết bị gửi dữ liệu.</p>
+          <p>Bản đồ được định hướng hiển thị trạng thái kết nối, nhiệt độ, độ đục, TDS, oxy hòa tan và chỉ số AI Risk khi vùng nuôi đã được tích hợp thiết bị gửi dữ liệu.</p>
         </section>
     </div>
 
@@ -724,47 +833,77 @@
 <!-- ===================================== -->
 <!-- DỮ LIỆU -->
 <!-- ===================================== -->
- <div id="dataPage"
-     class="page">
+ <div id="dataPage" class="page">
+    <section class="data-hero">
+      <div>
+        <div class="data-eyebrow">TRUNG TÂM THÔNG TIN VÙNG NUÔI</div>
+        <h1>📊 DỮ LIỆU VÀ QUẢN LÝ QUÁ TRÌNH CHO TÔM ĂN</h1>
+        <p>Theo dõi lịch sử cảm biến và sử dụng công cụ tư vấn dinh dưỡng, kế hoạch cho ăn tại cùng một nơi.</p>
+      </div>
+      <div class="data-hero-note"><strong>TÍNH LƯỢNG THỨC ĂN</strong><span>Dựa trên tài liệu kỹ thuật của FAO, ENACA và ICAR-CIBA và thực tiễn nuôi tôm ở phường Sông Cầu.</span></div>
+    </section>
 
-    <div class="card">
-
-        <h2>
-
-            📊 Dữ liệu giám sát
-
-        </h2>
-
+    <section id="dataHistory" class="card data-history-card">
+      <div class="data-section-heading">
+        <div><span class="data-step">Phần 01</span><h2>📈 Dữ liệu giám sát</h2><p>Lịch sử các lần đo được hệ thống ghi nhận.</p></div>
+      </div>
+      <div class="data-table-wrap">
         <table class="table">
-
-            <thead>
-
-                <tr>
-
-                    <th>Lần đo</th>
-
-                    <th>Nhiệt độ</th>
-
-                    <th>Độ đục</th>
-
-                    <th>Độ mặn (TDS)</th>
-
-                    <th>Oxy (DO)</th>
-
-                    <th>AI Risk</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="tableData">
-
-            </tbody>
-
+          <thead><tr><th>Lần đo</th><th>Nhiệt độ</th><th>Độ đục</th><th>Độ mặn (TDS)</th><th>Oxy (DO)</th><th>AI Risk</th></tr></thead>
+          <tbody id="tableData"></tbody>
         </table>
+      </div>
+    </section>
 
+    <section class="data-module-intro">
+      <span class="data-step">Phần 02</span>
+      <h2>🍤 Trợ lý dinh dưỡng & kế hoạch cho ăn</h2>
+      <p>Nhập thông tin đàn tôm một lần, xem kết quả sinh khối, khẩu phần tham khảo, lịch chia cữ và khuyến nghị quản lý.</p>
+    </section>
+    <section id="feedAdvisor" aria-labelledby="faTitle">
+  <div class="fa-head">
+    <h2 id="faTitle">🍤 TRỢ LÝ DINH DƯỠNG VÀ KẾ HOẠCH CHO ĂN</h2>
+    <p>Ước tính sinh khối, khẩu phần và lịch cho ăn từ thông tin đàn tôm. Kết hợp dữ liệu môi trường và thời tiết để đưa ra lưu ý tham khảo.</p>
+  </div>
+  <div class="fa-body">
+    <div class="fa-section-title">1. Thông tin đàn tôm và ao nuôi</div>
+    <div class="fa-form-grid">
+      <div class="fa-field"><label for="faSpecies">Loài tôm *</label><select id="faSpecies"><option value="vannamei">Tôm thẻ chân trắng (Litopenaeus vannamei)</option><option value="monodon">Tôm sú (Penaeus monodon)</option></select></div>
+      <div class="fa-field"><label for="faDoc">Số ngày nuôi (DOC) *</label><input id="faDoc" type="number" min="1" max="250" step="1" placeholder="Ví dụ: 60"></div>
+      <div class="fa-field"><label for="faWeight">Trọng lượng TB (g/con) *</label><input id="faWeight" type="number" min="0.01" max="100" step="0.01" placeholder="Ví dụ: 8"><div class="fa-help">Nên cân mẫu định kỳ để cập nhật.</div></div>
+      <div class="fa-field"><label for="faArea">Diện tích ao (m²) *</label><input id="faArea" type="number" min="1" step="1" placeholder="Ví dụ: 2000"></div>
+      <div class="fa-field"><label for="faDensity">Mật độ thả (con/m²) *</label><input id="faDensity" type="number" min="1" step="1" placeholder="Ví dụ: 100"></div>
+      <div class="fa-field"><label for="faSurvival">Tỷ lệ sống ước tính (%) *</label><input id="faSurvival" type="number" min="1" max="100" step="0.1" value="85"></div>
+      <div class="fa-field"><label for="faHealth">Tình trạng sức khỏe / sức ăn *</label><select id="faHealth"><option value="normal">Khỏe, bắt mồi bình thường</option><option value="weak">Sức ăn giảm</option><option value="poor">Ăn rất yếu / bỏ ăn</option><option value="sick">Có dấu hiệu bất thường / nghi bệnh</option></select></div>
+      <div class="fa-field"><label for="faSeason">Mùa vụ / thời tiết hiện tại</label><select id="faSeason"><option value="auto">Để hệ thống tham khảo dự báo thời tiết</option><option value="rainy">Mùa mưa</option><option value="dry">Mùa khô / nắng nóng</option><option value="transition">Giao mùa</option></select></div>
+      <div class="fa-field"><label for="faFeedType">Loại thức ăn đang sử dụng</label><select id="faFeedType"><option value="commercial">Thức ăn công nghiệp dạng viên</option><option value="starter">Thức ăn viên nhỏ / giai đoạn đầu</option><option value="other">Khác / chưa xác định</option></select></div>
     </div>
-
+    <div class="fa-section-title">2. Kiểm tra và hiệu chỉnh khẩu phần</div>
+    <div class="fa-form-grid">
+      <div class="fa-field"><label for="faRate">Tỷ lệ cho ăn (% sinh khối/ngày)</label><input id="faRate" type="number" min="0.1" max="20" step="0.1" placeholder="Tự gợi ý theo trọng lượng"><div class="fa-help">Có thể sửa theo bảng của hãng thức ăn và kết quả sàng ăn.</div></div>
+      <div class="fa-field"><label for="faMeals">Số lần cho ăn/ngày</label><select id="faMeals"><option value="3">3 lần</option><option value="4" selected>4 lần</option><option value="5">5 lần</option></select></div>
+      <div class="fa-field"><label for="faTray">Kết quả sàng ăn gần nhất</label><select id="faTray"><option value="unknown">Chưa kiểm tra</option><option value="empty">Sàng hết thức ăn</option><option value="small">Còn ít thức ăn</option><option value="much">Còn nhiều thức ăn</option></select></div>
+    </div>
+    <div class="fa-actions"><button type="button" id="faCalculate">Phân tích & tính khẩu phần</button><button type="button" id="faReset">Xóa thông tin nhập</button></div>
+    <div id="faResult" class="fa-result" hidden aria-live="polite">
+      <h3 style="margin:0 0 12px;color:#176247">KẾT QUẢ ƯỚC TÍNH KHẨU PHẦN</h3>
+      <div class="fa-kpis">
+        <div class="fa-kpi"><small>Số tôm còn lại ước tính</small><strong id="faPopulation">--</strong></div>
+        <div class="fa-kpi"><small>Sinh khối ước tính</small><strong id="faBiomass">--</strong></div>
+        <div class="fa-kpi"><small>Thức ăn tham khảo/ngày</small><strong id="faDailyFeed">--</strong></div>
+      </div>
+      <div class="fa-result-grid">
+        <div class="fa-panel"><h4>Lịch phân chia khẩu phần</h4><div id="faSchedule"></div></div>
+        <div class="fa-panel"><h4>Loại thức ăn và giai đoạn</h4><div id="faFeedAdvice"></div></div>
+        <div class="fa-panel"><h4>Nhận định môi trường</h4><ul id="faEnvironment"></ul></div>
+        <div class="fa-panel"><h4>Khuyến nghị quản lý cho ăn</h4><ul id="faAdvice"></ul></div>
+      </div>
+      <div id="faCaution" class="fa-status"></div>
+      <div class="fa-status">Đây là công cụ ước tính tham khảo, không thay thế bảng cho ăn của nhà sản xuất, kiểm tra sàng ăn, lấy mẫu tăng trưởng và tư vấn cán bộ kỹ thuật. Không tự động điều khiển máy cho ăn hoặc thiết bị ao nuôi.</div>
+    </div>
+  </div>
+</section>
+    <div class="data-footer-note">Lưu ý: Kết quả là ước tính tham khảo. Người nuôi cần đối chiếu bảng cho ăn của nhà sản xuất, kiểm tra sàng ăn, cân mẫu tăng trưởng và điều kiện thực tế tại ao.</div>
 </div>
 
 <!-- ========================= -->
@@ -778,6 +917,8 @@
 <!-- ========================= -->
 
 <script src="script.js"></script>
+<script src="weather-advisory.js"></script>
+<script src="feeding-advisor.js"></script>
 
 </body>
 
