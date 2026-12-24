@@ -5,6 +5,7 @@
 
 let riskHistory = [];
 let dataHistory = [];
+let firebaseHistoryRecords = [];
 let chart = null;
 
 // ===============================
@@ -383,37 +384,53 @@ function updatePointer(id, value, min, max) {
 // ===============================
 
 function capNhatBang() {
+    const table = document.getElementById("tableData");
+    if (!table) return;
 
-    const table =
-        document.getElementById("tableData");
+    table.replaceChildren();
 
-    table.innerHTML = "";
+    if (!firebaseHistoryRecords.length) {
+        const row = table.insertRow();
+        const cell = row.insertCell(0);
+        cell.colSpan = 7;
+        cell.textContent = "Chưa có bản ghi lịch sử. Hãy chờ ESP32 gửi lần đo tiếp theo.";
+        return;
+    }
 
-    dataHistory.forEach((item, index) => {
-
-        let row = table.insertRow();
-
-        row.insertCell(0).innerHTML =
-            index + 1;
-
-        row.insertCell(1).innerHTML =
-            item.nhietDo.toFixed(1) + " độ C";
-
-        row.insertCell(2).innerHTML =
-            item.doDuc + " ntu";
-
-        row.insertCell(3).innerHTML =
-            Number(item.doMan).toFixed(0) + " ppm";
-
-        row.insertCell(4).innerHTML =
-            Number(item.doOxy).toFixed(2) + " mg/l";
-
-        row.insertCell(5).innerHTML =
-            item.risk;
-
+    firebaseHistoryRecords.forEach((item, index) => {
+        const row = table.insertRow();
+        const values = [
+            index === 0 ? "Mới nhất" : `Lần ${index + 1}`,
+            item.timestamp > 0
+                ? new Date(item.timestamp).toLocaleString("vi-VN", {
+                    day: "2-digit", month: "2-digit", year: "numeric",
+                    hour: "2-digit", minute: "2-digit", second: "2-digit"
+                  })
+                : "—",
+            `${Number(item.temperature).toFixed(1)} độ C`,
+            `${Number(item.turbidity).toFixed(0)} NTU`,
+            `${Number(item.tds).toFixed(0)} ppm`,
+            `${Number(item.do_simulated).toFixed(2)} mg/l`,
+            `${Number(item.risk).toFixed(0)}/100`
+        ];
+        values.forEach((value) => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
     });
-
 }
+
+// Lắng nghe lịch sử lưu trên Firebase để mọi thiết bị xem cùng một dữ liệu.
+window.addEventListener("load", () => {
+    const waitForHistory = setInterval(() => {
+        if (typeof window.langNgheLichSuCamBien !== "function") return;
+        clearInterval(waitForHistory);
+        window.langNgheLichSuCamBien((records) => {
+            firebaseHistoryRecords = Array.isArray(records) ? records.slice(0, 3) : [];
+            capNhatBang();
+        });
+    }, 250);
+});
 
 
 // =====================================================

@@ -65,6 +65,39 @@ onValue(sensorRef, (snapshot) => {
 });
 
 
+// ===============================
+// LỊCH SỬ CẢM BIẾN - NHÁNH RIÊNG TomHumAI/history
+// Chỉ đọc dữ liệu lịch sử, không ghi hoặc thay đổi telemetry/control.
+// ===============================
+window.langNgheLichSuCamBien = function (callback) {
+    webAuthReady.then(() => {
+        onValue(ref(db, "TomHumAI/history"), (snapshot) => {
+            const data = snapshot.val() || {};
+            // Firmware lưu record_3 là mới nhất, tiếp theo record_2 và record_1.
+            const records = ["record_3", "record_2", "record_1"]
+                .map((key) => data[key])
+                .filter((item) => item && typeof item === "object")
+                .map((item) => ({
+                    temperature: Number(item.temperature) || 0,
+                    turbidity: Number(item.turbidity) || 0,
+                    tds: Number(item.tds) || 0,
+                    do_simulated: Number(item.do_simulated) || 0,
+                    risk: Number(item.risk) || 0,
+                    state: String(item.state || "safe"),
+                    timestamp: Number(item.timestamp) || 0
+                }));
+            callback(records);
+        }, (error) => {
+            console.error("Không đọc được lịch sử cảm biến Firebase:", error);
+            callback([]);
+        });
+    }).catch((error) => {
+        console.error("Firebase chưa xác thực được để đọc lịch sử:", error);
+        callback([]);
+    });
+};
+
+
 // GỬI LỆNH ĐIỀU KHIỂN THIẾT BỊ - chỉ cập nhật nhánh control,
 // không ghi đè dữ liệu cảm biến hiện có.
 window.guiLenhThietBi = async function (commands) {
