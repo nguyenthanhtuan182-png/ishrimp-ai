@@ -182,7 +182,7 @@ risk = Number.isFinite(Number(window.risk)) ? Number(window.risk) : 0;
 // PHÂN TÍCH MÔI TRƯỜNG
 // ===============================
 
-function phanTich() {
+async function phanTich() {
 
     // Luôn lấy dữ liệu cảm biến và AI Risk mới nhất từ ESP32/Firebase.
     capNhatDuLieu();
@@ -243,9 +243,8 @@ function phanTich() {
     if (riskHistory.length > 20) riskHistory.shift();
     if (dataHistory.length > 20) dataHistory.shift();
 
-    chart.data.labels = riskHistory.map((item, index) => index + 1);
-    chart.data.datasets[0].data = riskHistory;
-    chart.update();
+    // Biểu đồ AI Risk lấy dữ liệu từ 5 lần phân tích đã lưu trên Firebase,
+    // không dùng lịch sử tạm trong bộ nhớ trình duyệt.
     capNhatBang();
 
     // =====================================================
@@ -349,6 +348,33 @@ function phanTich() {
     document.getElementById("khuyennghi").innerHTML = khuyenNghi.join("<br>");
     document.getElementById("dubao").innerHTML = duBao;
 
+    // Chỉ lưu một bản ghi khi người dùng chủ động nhấn nút phân tích.
+    // Không ghi bản ghi rỗng khi chưa có dữ liệu cảm biến hợp lệ.
+    const analysisStatus = document.getElementById("analysisHistoryStatus");
+    if (!coDuLieuCamBien) {
+        if (analysisStatus) analysisStatus.textContent = "Chưa lưu: không có dữ liệu cảm biến hợp lệ để phân tích.";
+        return;
+    }
+    if (typeof window.luuLichSuPhanTich === "function") {
+        if (analysisStatus) analysisStatus.textContent = "Đang lưu kết quả phân tích lên Firebase...";
+        const saved = await window.luuLichSuPhanTich({
+            temperature: Number(nhietDo),
+            turbidity: Number(doDuc),
+            tds: Number(doMan),
+            do_simulated: Number(doOxy),
+            risk: Number(risk),
+            result: ketQua,
+            causes: nguyenNhan.join("\n"),
+            recommendations: khuyenNghi.join("\n"),
+            trend: duBao
+        });
+        if (analysisStatus) analysisStatus.textContent = saved
+            ? "Đã lưu kết quả phân tích. Firebase giữ tối đa 5 lần gần nhất."
+            : "Chưa lưu được kết quả phân tích. Vui lòng kiểm tra kết nối và quyền Firebase.";
+    } else if (analysisStatus) {
+        analysisStatus.textContent = "Chức năng lưu lịch sử phân tích chưa sẵn sàng. Hãy tải lại trang.";
+    }
+
 }
 
 //=====================================
@@ -432,6 +458,106 @@ window.addEventListener("load", () => {
     }, 250);
 });
 
+
+// ===============================
+// BIỂU ĐỒ 5 LẦN PHÂN TÍCH GẦN NHẤT
+// Dữ liệu lấy trực tiếp từ Firebase analysisHistory.
+// Sắp xếp trên biểu đồ từ cũ đến mới để dễ quan sát xu hướng.
+// ===============================
+function capNhatBieuDoRisk(records) {
+    if (!chart) return;
+    const latestFive = (Array.isArray(records) ? records : []).slice(0, 5).reverse();
+    const labels = latestFive.map((item) => {
+        const time = Number(item.timestamp || 0);
+        if (!time) return "Không rõ giờ";
+        return new Date(time).toLocaleString("vi-VN", {
+            day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+        });
+    });
+    const values = latestFive.map((item) => {
+        const value = Number(item.risk);
+        return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+    });
+    const pointColors = values.map((value) => value >= 70 ? "#dc3545" : value > 50 ? "#f0ad00" : "#198754");
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    chart.data.datasets[0].pointBackgroundColor = pointColors;
+    chart.data.datasets[0].pointBorderColor = pointColors;
+    chart.update();
+}
+
+// ===============================
+// HIỂN THỊ 5 LẦN PHÂN TÍCH GẦN NHẤT TỪ FIREBASE
+// ===============================
+function renderAnalysisHistory(records) {
+    capNhatBieuDoRisk(records);
+    const table = document.getElementById("analysisHistoryTable");
+    const status = document.getElementById("analysisHistoryStatus");
+    if (!table) return;
+    table.replaceChildren();
+    if (!records || records.length === 0) {
+        const row = table.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 8;
+        cell.textContent = "Chưa có kết quả phân tích được lưu. Hãy nhấn Phân tích môi trường để tạo bản ghi.";
+        if (status) status.textContent = "Đang lưu tối đa 5 lần phân tích gần nhất.";
+        return;
+    }
+    const formatTime = (value) => {
+        const date = new Date(Number(value));
+        return Number.isNaN(date.getTime()) ? "Không rõ thời gian" : date.toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    };
+    const labels = ["Lần phân tích", "Thời gian", "AI Risk", "Nhiệt độ", "Độ đục", "TDS", "DO", "Đánh giá"];
+    records.slice(0, 5).forEach((item, index) => {
+        const row = table.insertRow();
+        const risk = Number(item.risk || 0);
+        const resultText = String(item.result || "Chưa phân loại").replace(/[🟢🟡🔴]/gu, "").trim();
+        const values = [
+            index === 0 ? "Mới nhất" : `Lần ${index + 1}`,
+            formatTime(item.timestamp),
+            `${risk.toFixed(0)}/100`,
+            `${Number(item.temperature || 0).toFixed(1)} °C`,
+            `${Number(item.turbidity || 0).toFixed(0)} NTU`,
+            `${Number(item.tds || 0).toFixed(0)} ppm`,
+            `${Number(item.do_simulated || 0).toFixed(2)} mg/l`,
+            resultText
+        ];
+        values.forEach((value, cellIndex) => {
+            const cell = row.insertCell();
+            cell.textContent = String(value);
+            cell.setAttribute("data-label", labels[cellIndex]);
+            if (cellIndex === 2) {
+                const badge = document.createElement("span");
+                badge.className = `analysis-risk ${risk >= 70 ? "danger" : risk > 50 ? "warning" : "safe"}`;
+                badge.textContent = String(value);
+                cell.textContent = "";
+                cell.appendChild(badge);
+            }
+            if (cellIndex === 7) {
+                const normalized = resultText.toLowerCase();
+                cell.style.fontWeight = "700";
+                if (normalized.includes("nguy hiểm")) cell.style.color = "#a52822";
+                else if (normalized.includes("cảnh báo")) cell.style.color = "#946200";
+                else if (normalized.includes("bình thường")) cell.style.color = "#176b38";
+            }
+        });
+    });
+    if (status) status.textContent = `Đang hiển thị ${Math.min(records.length, 5)}/5 kết quả phân tích gần nhất. Đồng bộ từ Firebase.`;
+}
+
+window.addEventListener("load", () => {
+    let attempts = 0;
+    const waitForAnalysisHistory = setInterval(() => {
+        if (typeof window.langNgheLichSuPhanTich === "function") {
+            clearInterval(waitForAnalysisHistory);
+            window.langNgheLichSuPhanTich(renderAnalysisHistory);
+        } else if (++attempts >= 40) {
+            clearInterval(waitForAnalysisHistory);
+            const status = document.getElementById("analysisHistoryStatus");
+            if (status) status.textContent = "Không khởi tạo được kết nối lịch sử phân tích. Hãy tải lại trang.";
+        }
+    }, 250);
+});
 
 // =====================================================
 // ĐIỀU KHIỂN THIẾT BỊ QUA FIREBASE

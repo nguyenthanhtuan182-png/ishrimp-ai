@@ -141,6 +141,36 @@
 
 
 #dataPage .data-step{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;font-size:18px!important;font-weight:800!important;letter-spacing:0!important;line-height:1.5!important;text-transform:none!important;color:#126b4d!important}
+
+/* Lịch sử 5 lần phân tích môi trường: gọn trên desktop, dạng thẻ trên điện thoại */
+#dataPage .analysis-history-card{margin-top:20px}
+#dataPage .analysis-history-status{margin:8px 0 12px;padding:10px 13px;border-radius:9px;background:#f2f8fb;border:1px solid #dceaf1;color:#536d7c;font-size:13px}
+#dataPage .analysis-history-table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+#dataPage .analysis-history-table th{padding:11px 7px;font-size:12px;white-space:normal}
+#dataPage .analysis-history-table td{padding:11px 7px;vertical-align:middle;text-align:center;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#dataPage .analysis-history-table th:nth-child(1){width:10%}
+#dataPage .analysis-history-table th:nth-child(2){width:16%}
+#dataPage .analysis-history-table th:nth-child(3){width:12%}
+#dataPage .analysis-history-table th:nth-child(4),#dataPage .analysis-history-table th:nth-child(5),#dataPage .analysis-history-table th:nth-child(6),#dataPage .analysis-history-table th:nth-child(7){width:10%}
+#dataPage .analysis-history-table th:nth-child(8){width:22%}
+#dataPage .analysis-risk{display:inline-block;padding:4px 8px;border-radius:20px;font-weight:800;white-space:nowrap;background:#eef3f7;color:#24465b}
+#dataPage .analysis-risk.warning{background:#fff4d6;color:#8a5a00}
+#dataPage .analysis-risk.danger{background:#fde8e7;color:#a52822}
+#dataPage .analysis-risk.safe{background:#e4f5e9;color:#176b38}
+#dataPage .analysis-history-note{margin:12px 0 0;color:#687d89;font-size:12px;line-height:1.6}
+@media(max-width:700px){
+ #dataPage .analysis-history-table{display:block;min-width:0!important}
+ #dataPage .analysis-history-table thead{display:none}
+ #dataPage .analysis-history-table tbody{display:grid;gap:12px}
+ #dataPage .analysis-history-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #dce7ed;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(20,60,80,.06)}
+ #dataPage .analysis-history-table td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:none;padding:10px 7px;border:0;border-bottom:1px solid #edf1f4;white-space:normal;font-size:13px}
+ #dataPage .analysis-history-table td::before{content:attr(data-label);font-size:10px;font-weight:700;color:#718492;text-transform:uppercase;letter-spacing:.25px}
+ #dataPage .analysis-history-table td:nth-child(1),#dataPage .analysis-history-table td:nth-child(2),#dataPage .analysis-history-table td:nth-child(3),#dataPage .analysis-history-table td:nth-child(8){grid-column:span 2}
+ #dataPage .analysis-history-table td:nth-child(1){background:#f3f8fb;color:#075b80;font-weight:800}
+ #dataPage .analysis-history-table td:nth-child(3){background:#fbfdfe}
+ #dataPage .analysis-history-table td:last-child{border-bottom:0}
+}
+
 </style>
 
 </head>
@@ -671,9 +701,10 @@
 
         <h3>
 
-            Biểu đồ Chỉ số rủi ro
+            Biểu đồ AI Risk – 5 lần phân tích gần nhất
 
         </h3>
+        <p class="chart-subtitle">Biểu đồ tự đồng bộ từ 5 kết quả phân tích đã lưu trên Firebase; điểm mới nhất nằm ở phía bên phải.</p>
 
         <canvas id="myChart"></canvas>
 
@@ -855,8 +886,22 @@
       </div>
     </section>
 
+    <section id="analysisHistoryCard" class="card data-history-card analysis-history-card">
+      <div class="data-section-heading">
+        <div><span class="data-step">Phần 02</span><h2>🧠 Lịch sử phân tích môi trường</h2><p>Lưu 5 kết quả phân tích gần nhất khi người dùng nhấn nút “Phân tích môi trường”.</p></div>
+      </div>
+      <div id="analysisHistoryStatus" class="analysis-history-status" aria-live="polite">Đang chờ dữ liệu phân tích...</div>
+      <div class="data-table-wrap">
+        <table class="table analysis-history-table">
+          <thead><tr><th>Lần</th><th>Thời gian</th><th>AI Risk</th><th>Nhiệt độ</th><th>Độ đục</th><th>TDS</th><th>DO</th><th>Đánh giá</th></tr></thead>
+          <tbody id="analysisHistoryTable"><tr><td colspan="8">Chưa có kết quả phân tích được lưu.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="analysis-history-note">Bảng chỉ hiển thị các chỉ số cốt lõi để dễ theo dõi. Nguyên nhân, khuyến nghị và xu hướng vẫn được lưu cùng kết quả phân tích trên Firebase. Tối đa 5 lần gần nhất.</p>
+    </section>
+
     <section class="data-module-intro">
-      <span class="data-step">Phần 02</span>
+      <span class="data-step">Phần 03</span>
       <h2>🍤 Trợ lý dinh dưỡng & kế hoạch cho ăn</h2>
       <p>Nhập thông tin đàn tôm một lần, xem kết quả sinh khối, khẩu phần tham khảo, lịch chia cữ và khuyến nghị quản lý.</p>
     </section>

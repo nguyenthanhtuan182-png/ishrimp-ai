@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getDatabase, ref, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig = {
@@ -93,6 +93,53 @@ window.langNgheLichSuCamBien = function (callback) {
         });
     }).catch((error) => {
         console.error("Firebase chưa xác thực được để đọc lịch sử:", error);
+        callback([]);
+    });
+};
+
+
+// ===============================
+// LỊCH SỬ PHÂN TÍCH MÔI TRƯỜNG - NHÁNH RIÊNG
+// Lưu 5 lần người dùng chủ động nhấn "Phân tích môi trường".
+// Không can thiệp telemetry, lịch sử cảm biến hoặc nhánh control.
+// Firebase: TomHumAI/analysisHistory
+// ===============================
+window.luuLichSuPhanTich = async function (analysis) {
+    try {
+        await webAuthReady;
+        const historyRef = ref(db, "TomHumAI/analysisHistory");
+        const result = await runTransaction(historyRef, (current) => {
+            const old = current && typeof current === "object" ? current : {};
+            return {
+                record_1: { ...analysis, timestamp: Date.now() },
+                record_2: old.record_1 || null,
+                record_3: old.record_2 || null,
+                record_4: old.record_3 || null,
+                record_5: old.record_4 || null
+            };
+        });
+        return result.committed;
+    } catch (error) {
+        console.error("Không lưu được lịch sử phân tích môi trường:", error);
+        return false;
+    }
+};
+
+window.langNgheLichSuPhanTich = function (callback) {
+    webAuthReady.then(() => {
+        onValue(ref(db, "TomHumAI/analysisHistory"), (snapshot) => {
+            const data = snapshot.val() || {};
+            const records = ["record_1", "record_2", "record_3", "record_4", "record_5"]
+                .map((key) => data[key])
+                .filter((item) => item && typeof item === "object")
+                .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+            callback(records);
+        }, (error) => {
+            console.error("Không đọc được lịch sử phân tích Firebase:", error);
+            callback([]);
+        });
+    }).catch((error) => {
+        console.error("Firebase chưa xác thực được để đọc lịch sử phân tích:", error);
         callback([]);
     });
 };
