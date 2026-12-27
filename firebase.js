@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getDatabase, ref, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBEFRWCo3dPa9ZDEFJJpGpvVACLod45TDE",
@@ -15,15 +15,95 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
-// Website đăng nhập ẩn danh để có thể áp dụng Firebase Rules yêu cầu xác thực.
-const webAuthReady = signInAnonymously(auth).catch((error) => {
-    console.error("Firebase anonymous authentication failed:", error);
-    throw error;
+// Chỉ cho phép website truy cập Firebase sau khi đăng nhập bằng Email/Password.
+let resolveWebAuth;
+const webAuthReady = new Promise((resolve) => { resolveWebAuth = resolve; });
+const loginOverlay = document.getElementById("loginOverlay");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginSubmit = document.getElementById("loginSubmit");
+const logoutButton = document.getElementById("logoutButton");
+const togglePassword = document.getElementById("togglePassword");
+const loginPassword = document.getElementById("loginPassword");
+
+// Chỉ đổi kiểu hiển thị của ô mật khẩu; không tác động đến xác thực.
+if (togglePassword && loginPassword) {
+    togglePassword.addEventListener("click", () => {
+        const showPassword = loginPassword.type === "password";
+        loginPassword.type = showPassword ? "text" : "password";
+        togglePassword.textContent = showPassword ? "🙈" : "👁";
+        togglePassword.setAttribute("aria-label", showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu");
+        togglePassword.setAttribute("title", showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu");
+        togglePassword.setAttribute("aria-pressed", String(showPassword));
+    });
+}
+
+// Không chấp nhận phiên Anonymous cũ; yêu cầu đăng nhập bằng email và mật khẩu.
+onAuthStateChanged(auth, async (user) => {
+    if (user && user.isAnonymous) {
+        try { await signOut(auth); }
+        catch (error) { console.error("Không thể kết thúc phiên Anonymous cũ:", error); }
+        if (loginOverlay) loginOverlay.hidden = false;
+        return;
+    }
+    if (user && user.email && !user.isAnonymous) {
+        if (loginOverlay) loginOverlay.hidden = true;
+        if (logoutButton) logoutButton.hidden = false;
+        resolveWebAuth(user);
+    } else {
+        if (loginOverlay) loginOverlay.hidden = false;
+        if (logoutButton) logoutButton.hidden = true;
+    }
 });
+
+// Đăng xuất khỏi website; tải lại trang để khởi tạo lại các listener Firebase
+// sau lần đăng nhập tiếp theo, không làm thay đổi dữ liệu hay logic ứng dụng.
+if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Đang đăng xuất...";
+        try {
+            await signOut(auth);
+            window.location.reload();
+        } catch (error) {
+            console.error("Đăng xuất Firebase thất bại:", error);
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Đăng xuất";
+            alert("Không thể đăng xuất. Vui lòng thử lại.");
+        }
+    });
+}
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        loginMessage.textContent = "";
+        loginSubmit.disabled = true;
+        loginSubmit.textContent = "Đang đăng nhập...";
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (error) {
+            console.error("Đăng nhập Firebase thất bại:", error);
+            const messages = {
+                "auth/invalid-credential": "Email hoặc mật khẩu không chính xác.",
+                "auth/user-not-found": "Tài khoản không tồn tại.",
+                "auth/wrong-password": "Mật khẩu không chính xác.",
+                "auth/too-many-requests": "Đăng nhập tạm thời bị hạn chế. Vui lòng thử lại sau.",
+                "auth/network-request-failed": "Không kết nối được. Vui lòng kiểm tra Internet."
+            };
+            loginMessage.textContent = messages[error.code] || "Không đăng nhập được. Vui lòng kiểm tra thông tin và thử lại.";
+        } finally {
+            loginSubmit.disabled = false;
+            loginSubmit.textContent = "Đăng nhập";
+        }
+    });
+}
 
 const sensorRef = ref(db, "TomHumAI");
 
-onValue(sensorRef, (snapshot) => {
+webAuthReady.then(() => onValue(sensorRef, (snapshot) => {
 
     const data = snapshot.val();
 
@@ -62,7 +142,7 @@ onValue(sensorRef, (snapshot) => {
 
     // Cập nhật đồng bộ giá trị, đơn vị và vị trí các vạch chỉ báo.
     capNhatDuLieu();
-});
+}));
 
 
 // ===============================
@@ -160,10 +240,12 @@ window.guiLenhThietBi = async function (commands) {
 };
 
 window.langNgheLenhThietBi = function (callback) {
-    onValue(ref(db, "TomHumAI/control"), (snapshot) => {
-        callback(snapshot.val() || null);
-    }, (error) => {
-        console.error("Không đọc được trạng thái điều khiển:", error);
+    webAuthReady.then(() => {
+        onValue(ref(db, "TomHumAI/control"), (snapshot) => {
+            callback(snapshot.val() || null);
+        }, (error) => {
+            console.error("Không đọc được trạng thái điều khiển:", error);
+        });
     });
 };
 
@@ -216,14 +298,16 @@ window.xoaVungNuoi = async function (id) {
 };
 
 window.langNgheDanhSachVungNuoi = function (callback) {
-    onValue(ref(db, "TomHumAI/farmMap"), (snapshot) => {
-        const data = snapshot.val() || {};
-        const farms = { ...(data.locations || {}) };
-        // Giữ tương thích với vùng Phú Mỹ đã lưu ở phiên bản bản đồ trước.
-        if (data.location && !farms.legacy) farms.legacy = data.location;
-        callback(farms);
-    }, (error) => {
-        console.error("Không đọc được danh sách vùng nuôi:", error);
-        callback({});
+    webAuthReady.then(() => {
+        onValue(ref(db, "TomHumAI/farmMap"), (snapshot) => {
+            const data = snapshot.val() || {};
+            const farms = { ...(data.locations || {}) };
+            // Giữ tương thích với vùng Phú Mỹ đã lưu ở phiên bản bản đồ trước.
+            if (data.location && !farms.legacy) farms.legacy = data.location;
+            callback(farms);
+        }, (error) => {
+            console.error("Không đọc được danh sách vùng nuôi:", error);
+            callback({});
+        });
     });
 };
