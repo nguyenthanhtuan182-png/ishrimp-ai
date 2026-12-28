@@ -101,6 +101,7 @@ function showPage(page) {
     document.getElementById("aboutPage").style.display = "none";
     document.getElementById("mapPage").style.display = "none";
     document.getElementById("dataPage").style.display = "none";
+    document.getElementById("assistantPage").style.display = "none";
 
     switch (page) {
 
@@ -118,6 +119,10 @@ function showPage(page) {
 
         case "data":
             document.getElementById("dataPage").style.display = "block";
+            break;
+
+        case "assistant":
+            document.getElementById("assistantPage").style.display = "block";
             break;
 
     }
